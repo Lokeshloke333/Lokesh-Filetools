@@ -771,6 +771,20 @@ export const TOOLS: ToolDefinition[] = [
 
   // UTILITIES
   {
+    id: "online-notepad",
+    title: "Online Notepad",
+    description: "Free, secure, and fully functional online text editor. Write, format, and save notes directly in your browser without installing any software.",
+    category: "Utilities",
+    relatedToolIds: ["code-formatter", "color-picker", "qr-generator"],
+    keywords: ["notepad", "text editor", "online editor", "notes", "write", "txt", "free notepad"],
+    href: "/online-notepad",
+    icon: FileText,
+    color: "text-amber-500",
+    status: "active",
+    featured: true,
+    popular: true,
+  },
+  {
     id: "qr-generator",
     title: "QR Code Generator",
     description: "Create customizable QR codes instantly.",
