@@ -91,11 +91,40 @@ export function AssistantWindow({ isOpen, onClose }: AssistantWindowProps) {
     }
   }, [isOpen, hasInitialized]);
 
-  // Auto-scroll to bottom
+  // Auto-scroll logic
   useEffect(() => {
-    if (scrollRef.current) {
-      scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
-    }
+    if (!scrollRef.current || messages.length === 0) return;
+    
+    const container = scrollRef.current;
+    const lastMsg = messages[messages.length - 1];
+    const element = document.getElementById(`message-${lastMsg.id}`);
+    
+    // We need a tiny delay to ensure the DOM has fully rendered the element's actual height,
+    // especially since there are images/icons and animate-in classes.
+    setTimeout(() => {
+      if (!element) {
+        container.scrollTop = container.scrollHeight;
+        return;
+      }
+
+      if (lastMsg.role === "user" || lastMsg.isTyping) {
+        // Normal scroll to bottom for user input or typing indicator
+        container.scrollTo({ top: container.scrollHeight, behavior: "smooth" });
+      } else {
+        // Assistant response
+        const elementTop = element.offsetTop;
+        const elementHeight = element.offsetHeight;
+        const containerHeight = container.clientHeight;
+
+        if (elementHeight <= containerHeight) {
+          // Response fits entirely within the view, just ensure it's visible at the bottom
+          container.scrollTo({ top: container.scrollHeight, behavior: "smooth" });
+        } else {
+          // Response is taller than viewport, scroll to its beginning so user can read top-down
+          container.scrollTo({ top: elementTop - 16, behavior: "smooth" });
+        }
+      }
+    }, 50);
   }, [messages]);
 
   // Focus management
@@ -134,26 +163,68 @@ export function AssistantWindow({ isOpen, onClose }: AssistantWindowProps) {
         setMessages(prev => {
           const newMessages = prev.filter(m => m.id !== typingId);
           
-          if (match.score >= 70 && match.tools.length > 0) {
+          if (match.score >= 80 && match.tools.length > 0) {
+            // Direct, unambiguous match
             const topTool = match.tools[0];
             const topCategory = topTool.category;
             const suggestions: AssistantAction[] = [
               { type: "category", category: topCategory, label: `More ${topCategory} tools` }
             ];
 
+            // Generate a natural language response
+            let responseText = "Got it! I think this tool will help:";
+            const query = text.toLowerCase();
+            
+            if (topTool.id === "merge-pdf") {
+              responseText = "Sure! You can combine multiple PDFs into one file with this tool:";
+            } else if (topTool.id === "compress-pdf" || topTool.id === "compress-image" || topTool.id === "compress-video") {
+              responseText = "I can help with that. Here's a tool to reduce the file size:";
+            } else if (topTool.id === "split-pdf") {
+              responseText = "You can easily extract or separate pages using this tool:";
+            } else if (topTool.id.includes("-to-")) {
+              responseText = "I can help you convert that file format. Here's the tool you need:";
+            } else if (topTool.id === "remove-background") {
+              responseText = "I can help you make the background transparent with our AI tool:";
+            } else if (topTool.id === "image-upscaler") {
+              responseText = "Sure! You can increase the image resolution without losing quality here:";
+            }
+
             newMessages.push({
               id: Date.now().toString(),
               role: "assistant",
-              text: "Got it! I think this tool will help:",
+              text: responseText,
               tools: [topTool],
               suggestions
             });
-          } else if (match.score >= 45 && match.tools.length > 0) {
+          } else if (match.score >= 50 && match.tools.length > 0) {
+            // Medium confidence match
             newMessages.push({
               id: Date.now().toString(),
               role: "assistant",
               text: "I can help with that. Which of these tools do you need?",
               tools: match.tools
+            });
+          } else if (match.score > 0 && match.tools.length > 0 && match.tools.some(t => t.category !== match.tools[0].category)) {
+            // Low confidence ambiguous match across different categories
+            const uniqueCategories = Array.from(new Set(match.tools.map(t => t.category)));
+            
+            const suggestions = uniqueCategories.map(cat => {
+              let emoji = "🔧";
+              if (cat === "PDF") emoji = "📄";
+              if (cat === "Image") emoji = "🖼️";
+              if (cat === "Video") emoji = "🎬";
+              if (cat === "Audio") emoji = "🎵";
+              return { type: "category", category: cat, label: `${emoji} ${cat}s` } as AssistantAction;
+            });
+
+            const queryWords = text.toLowerCase().trim().split(" ");
+            const actionWord = queryWords.length === 1 ? queryWords[0] : "do that";
+
+            newMessages.push({
+              id: Date.now().toString(),
+              role: "assistant",
+              text: `I'm not exactly sure, what would you like to ${actionWord}?`,
+              suggestions
             });
           } else {
             // Fallback
@@ -263,8 +334,8 @@ export function AssistantWindow({ isOpen, onClose }: AssistantWindowProps) {
       {/* Header */}
       <div className="flex items-center justify-between px-4 py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white shrink-0">
         <div className="flex items-center gap-2">
-          <div className="bg-white/20 p-1.5 rounded-full">
-            <Bot className="w-5 h-5" />
+          <div className="flex items-center justify-center shrink-0">
+            <img src="/cat-chatbot.png" alt="Mascot" className="w-10 h-10 object-contain drop-shadow-sm -scale-x-100" />
           </div>
           <div className="flex flex-col">
             <span className="font-bold text-sm leading-none">Fileinator Assistant</span>
@@ -288,6 +359,7 @@ export function AssistantWindow({ isOpen, onClose }: AssistantWindowProps) {
         {messages.map((msg) => (
           <AssistantMessage 
             key={msg.id}
+            id={`message-${msg.id}`}
             role={msg.role}
             text={msg.text}
             isTyping={msg.isTyping}

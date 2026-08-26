@@ -7,6 +7,7 @@ import Link from "next/link";
 import { AssistantAction } from "./AssistantWindow";
 
 export interface AssistantMessageProps {
+  id?: string;
   role: "user" | "assistant";
   text?: string;
   isTyping?: boolean;
@@ -16,6 +17,7 @@ export interface AssistantMessageProps {
 }
 
 export function AssistantMessage({
+  id,
   role,
   text,
   isTyping,
@@ -26,7 +28,7 @@ export function AssistantMessage({
   const isAssistant = role === "assistant";
 
   return (
-    <div className={cn("flex w-full mb-4 animate-in fade-in slide-in-from-bottom-2", isAssistant ? "justify-start" : "justify-end")}>
+    <div id={id} className={cn("flex w-full mb-4 animate-in fade-in slide-in-from-bottom-2", isAssistant ? "justify-start" : "justify-end")}>
       <div className={cn("flex max-w-[85%] gap-2", isAssistant ? "flex-row" : "flex-row-reverse")}>
         
         {/* Avatar */}

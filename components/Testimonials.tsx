@@ -8,7 +8,7 @@ import { SectionHeader } from "@/components/ui/section-header";
 export function Testimonials() {
   const testimonials = [
     {
-      name: "Priya Sharma",
+      name: "Kavya Reddy",
       role: "Marketing Director",
       image: "https://randomuser.me/api/portraits/women/44.jpg",
       quote: "Fileinator reduced our workflow from minutes to seconds. The UI is incredibly intuitive and practically flawless.",
@@ -17,10 +17,10 @@ export function Testimonials() {
       shadow: "hover:shadow-blue-500/15",
       starGlow: "drop-shadow-[0_0_8px_rgba(251,191,36,0.6)]",
       avatarColor: "from-blue-500 to-indigo-600",
-      initials: "PS",
+      initials: "KR",
     },
     {
-      name: "Rahul Desai",
+      name: "Lokesh V",
       role: "Freelance Designer",
       image: "https://randomuser.me/api/portraits/men/32.jpg",
       quote: "As a designer, I'm constantly dealing with huge image files. The compression tools here are unmatched—zero quality loss.",
@@ -29,10 +29,10 @@ export function Testimonials() {
       shadow: "hover:shadow-purple-500/15",
       starGlow: "drop-shadow-[0_0_8px_rgba(251,191,36,0.6)]",
       avatarColor: "from-purple-500 to-fuchsia-600",
-      initials: "RD",
+      initials: "LV",
     },
     {
-      name: "Anjali Gupta",
+      name: "Manasa K",
       role: "Legal Consultant",
       image: "https://randomuser.me/api/portraits/women/68.jpg",
       quote: "The PDF security features are a lifesaver. Being able to easily lock and sign documents securely from my browser is amazing.",
@@ -41,10 +41,10 @@ export function Testimonials() {
       shadow: "hover:shadow-green-500/15",
       starGlow: "drop-shadow-[0_0_8px_rgba(251,191,36,0.6)]",
       avatarColor: "from-green-500 to-emerald-600",
-      initials: "AG",
+      initials: "MK",
     },
     {
-      name: "Marcus Chen",
+      name: "Rakesh G",
       role: "Software Engineer",
       image: "https://randomuser.me/api/portraits/men/46.jpg",
       quote: "The best browser-based file tools I've ever used. Lightning fast, secure, and the batch processing saves me hours.",
@@ -53,10 +53,10 @@ export function Testimonials() {
       shadow: "hover:shadow-orange-500/15",
       starGlow: "drop-shadow-[0_0_8px_rgba(251,191,36,0.6)]",
       avatarColor: "from-orange-500 to-amber-600",
-      initials: "MC",
+      initials: "RG",
     },
     {
-      name: "Elena Rodriguez",
+      name: "Sneha P",
       role: "Content Creator",
       image: "https://randomuser.me/api/portraits/women/22.jpg",
       quote: "Converting massive video files for social media used to take hours. Now it's done instantly. Highly recommended!",
@@ -65,7 +65,7 @@ export function Testimonials() {
       shadow: "hover:shadow-pink-500/15",
       starGlow: "drop-shadow-[0_0_8px_rgba(251,191,36,0.6)]",
       avatarColor: "from-pink-500 to-rose-600",
-      initials: "ER",
+      initials: "SP",
     },
   ];
 

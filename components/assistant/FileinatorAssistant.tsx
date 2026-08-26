@@ -28,7 +28,7 @@ export function FileinatorAssistant() {
 
   return (
     <>
-      <AssistantLauncher isOpen={isOpen} onClick={() => setIsOpen(true)} />
+      <AssistantLauncher isOpen={isOpen} hasOpened={hasOpened} onClick={() => setIsOpen(true)} />
       {hasOpened && <AssistantWindow isOpen={isOpen} onClose={() => setIsOpen(false)} />}
     </>
   );

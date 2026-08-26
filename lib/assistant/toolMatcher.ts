@@ -5,133 +5,177 @@ export interface MatchResult {
   score: number;
 }
 
-const INTENT_MAPPINGS: Record<string, string[]> = {
-  "compress-image": [
-    "make image smaller", "reduce image size", "shrink image", "reduce photo size",
-    "compress picture", "make photo smaller", "optimize image", "reduce image file size",
-    "image is too large", "make this image lightweight"
-  ],
-  "image-upscaler": [
-    "make image bigger", "enlarge image", "increase image size", "upscale image",
-    "make photo bigger", "increase photo resolution", "improve image resolution",
-    "make low resolution image bigger", "enlarge this picture", "increase image dimensions"
-  ],
-  "resize-image": [
-    "change image dimensions", "resize photo", "change photo size", "set image width",
-    "set image height", "change resolution", "make image 1000px wide", "reduce image dimensions",
-    "pixels wide"
-  ],
-  "remove-background": [
-    "remove image background", "remove photo background", "make background transparent",
-    "delete background", "remove the background", "transparent background", "isolate the subject"
-  ],
-  "jpg-to-png": [
-    "convert jpg to png", "change jpg into png", "turn jpeg into png", "make png from jpg", "jpg as png"
-  ],
-  "png-to-jpg": [
-    "convert png to jpg", "change png into jpg", "turn png into jpeg", "make jpg from png"
-  ],
-  "compress-pdf": [
-    "make pdf smaller", "reduce pdf size", "shrink pdf", "compress document",
-    "reduce document size", "pdf is too large", "make pdf lightweight", "optimize pdf"
-  ],
-  "merge-pdf": [
-    "combine pdfs", "join pdf files", "put pdfs together", "merge documents",
-    "combine multiple pdfs", "join two pdfs", "combine these pdfs"
-  ],
-  "split-pdf": [
-    "split pdf", "divide pdf", "separate pdf pages", "extract pages from pdf", "break pdf into parts"
-  ],
-  "delete-pages": [
-    "remove pages from pdf", "delete pdf pages", "take out pages", "remove page", "delete specific pages"
-  ],
-  "rotate-pdf": [
-    "rotate pdf", "turn pdf pages", "change pdf orientation", "rotate document"
-  ],
-  "watermark-pdf": [
-    "add watermark to pdf", "watermark my pdf", "put logo on pdf", "add text watermark"
-  ],
-  "unlock-pdf": [
-    "unlock pdf", "remove pdf password", "remove password protection", "open locked pdf", "remove pdf security"
-  ],
-  "protect-pdf": [
-    "password protect pdf", "secure pdf", "lock pdf", "add password to pdf", "protect document"
-  ],
-  "pdf-to-image": [
-    "convert pdf to image", "turn pdf into jpg", "turn pdf into png", "save pdf pages as images"
-  ],
-  "image-to-pdf": [
-    "convert image to pdf", "make pdf from images", "turn jpg into pdf", "create pdf from photos"
-  ],
-  "mov-to-mp4": [
-    "convert mov to mp4", "change mov to mp4", "turn mov into mp4", "make mp4 from mov", "convert apple video to mp4"
-  ],
-  "mp4-to-mp3": [
-    "extract audio from mp4", "get audio from video", "convert mp4 to mp3", "turn video into mp3"
-  ],
-  "extract-audio": [
-    "extract audio from video", "remove audio from video", "get sound from video", "take audio out of video", "get audio from this video"
-  ],
-  "compress-video": [
-    "make video smaller", "reduce video size", "compress video", "shrink video", "video file is too large"
-  ],
-  "trim-video": [
-    "cut video", "shorten video", "remove part of video", "trim video", "cut beginning of video", "cut end of video", "cut the first 10 seconds"
-  ],
-  "merge-video": [
-    "combine videos", "join videos", "put videos together", "merge clips", "join these videos"
-  ],
-  "rotate-video": [
-    "rotate video", "turn video", "change video orientation"
-  ],
-  "compress-audio": [
-    "make audio smaller", "reduce audio size", "compress audio", "shrink audio file"
-  ],
-  "trim-audio": [
-    "cut audio", "shorten audio", "trim song", "remove part of audio"
-  ],
-  "merge-audio": [
-    "combine audio files", "join songs", "merge audio", "put audio files together"
-  ],
-  "qr-generator": [
-    "create qr code", "make qr code", "generate qr", "turn link into qr", "qr for a website", "make a qr for this link"
-  ],
-  "barcode-generator": [
-    "create barcode", "generate barcode", "make a barcode", "product barcode"
-  ],
-  "color-picker": [
-    "find color from image", "get hex color", "pick color", "extract colors", "identify color from photo", "find the color from this image"
-  ],
-  "json-formatter": [
-    "format json", "beautify json", "clean json", "pretty print json", "validate json", "minify json", "clean up this json"
-  ],
-  "html-formatter": [
-    "format html", "beautify html", "clean html code", "format webpage code"
-  ],
-  "css-formatter": [
-    "format css", "beautify css", "clean css"
-  ],
-  "javascript-formatter": [
-    "format javascript", "beautify javascript", "clean js", "format js code", "format my javascript"
-  ],
-  "python-formatter": [
-    "format python", "beautify python", "clean python code"
-  ],
-  "php-formatter": [
-    "format php", "beautify php", "clean php code"
-  ],
-  "xml-formatter": [
-    "format xml", "beautify xml", "clean xml"
-  ]
+const ABBREVIATIONS: Record<string, string> = {
+  "bg": "background",
+  "img": "image",
+  "pics": "image",
+  "pic": "image",
+  "imgs": "image",
+  "images": "image",
+  "pdfs": "pdf",
+  "vids": "video",
+  "vid": "video",
+  "videos": "video",
+  "aud": "audio",
+  "audios": "audio",
+  "docs": "document",
+  "doc": "document",
+  "txt": "text",
+  "jpg": "jpg",
+  "jpeg": "jpg",
+  "jfif": "jpg",
+  "pngs": "png",
+  "mp4s": "mp4",
+  "xls": "excel",
+  "xlsx": "excel",
+  "ppt": "powerpoint",
+  "pptx": "powerpoint",
+  "docx": "word",
+  "documents": "document",
+  "file": "document",
+  "files": "document",
+  "combine": "merge",
+  "combined": "merge",
+  "combining": "merge",
+  "join": "merge",
+  "joined": "merge",
+  "joining": "merge",
+  "merged": "merge",
+  "merging": "merge"
 };
+
+const KNOWN_VOCABULARY = [
+  "image", "pdf", "video", "audio", "word", "excel", "powerpoint", "document", "file",
+  "jpg", "png", "mp4", "gif", "webp", "avif",
+  "convert", "compress", "merge", "split", "resize", "crop", "rotate", "remove", "upscale", "enhance",
+  "background", "watermark", "to", "into"
+];
+
+function levenshteinDistance(a: string, b: string): number {
+  if (a.length === 0) return b.length;
+  if (b.length === 0) return a.length;
+  
+  const matrix = [];
+  for (let i = 0; i <= b.length; i++) {
+    matrix[i] = [i];
+  }
+  for (let j = 0; j <= a.length; j++) {
+    matrix[0][j] = j;
+  }
+  
+  for (let i = 1; i <= b.length; i++) {
+    for (let j = 1; j <= a.length; j++) {
+      if (b.charAt(i - 1) == a.charAt(j - 1)) {
+        matrix[i][j] = matrix[i - 1][j - 1];
+      } else {
+        matrix[i][j] = Math.min(
+          matrix[i - 1][j - 1] + 1,
+          Math.min(matrix[i][j - 1] + 1, matrix[i - 1][j] + 1)
+        );
+      }
+    }
+  }
+  return matrix[b.length][a.length];
+}
+
+function fuzzyCorrect(token: string): string {
+  if (token.length <= 2) return token;
+  for (const word of KNOWN_VOCABULARY) {
+    if (token === word) return word;
+    if (Math.abs(token.length - word.length) <= 2) {
+      const dist = levenshteinDistance(token, word);
+      if (token.length > 5 && dist <= 2) return word;
+      if (token.length <= 5 && dist <= 1) return word;
+    }
+  }
+  return token;
+}
 
 function normalize(text: string): string {
   let cleaned = text.toLowerCase()
     .trim()
-    .replace(/[^\w\s]/g, "")
+    .replace(/[^\w\s\->]/g, " ")
     .replace(/\s+/g, " ");
-  cleaned = cleaned.replace(/\b(my|a|an|the|this|these)\b/g, " ").replace(/\s+/g, " ").trim();
+
+  // Handle shorthand conversions like "jpg->png", "jpg2png"
+  cleaned = cleaned.replace(/([a-z]+)\s*(?:->|2)\s*([a-z]+)/g, "$1 to $2");
+
+  // Normalize multi-word actions
+  cleaned = cleaned.replace(/\b(put|join|combine)\s+(.*?)\s+(together|into one)\b/g, "merge $2");
+  cleaned = cleaned.replace(/\b(put together|join together|combine together|combine into one)\b/g, "merge");
+  
+  // Generic pattern for "make one pdf from multiple pdfs" -> "merge pdf"
+  cleaned = cleaned.replace(/\b(?:make|create|build)\s+one\s+([a-z]+)\s+from\s+(?:multiple|several|many)\s+[a-z]+/g, "merge $1");
+
+  let words = cleaned.split(" ");
+  
+  // Spellcheck and expand abbreviations
+  words = words.map(w => {
+    let corrected = fuzzyCorrect(w);
+    return ABBREVIATIONS[corrected] || corrected;
+  });
+
+  cleaned = words.join(" ");
+
+  // Remove common filler words
+  cleaned = cleaned.replace(/\b(my|a|an|the|this|these|i|want|can|you|how|do|for|it|with)\b/g, " ").replace(/\s+/g, " ").trim();
   return cleaned;
+}
+
+interface ParsedIntent {
+  action?: string;
+  source?: string;
+  target?: string;
+  subject?: string;
+}
+
+function parseIntent(query: string): ParsedIntent {
+  const intent: ParsedIntent = {};
+  const tokens = query.split(" ");
+  
+  // 1. Detect Conversions
+  const toIndex = tokens.indexOf("to") !== -1 ? tokens.indexOf("to") : tokens.indexOf("into");
+  if (toIndex !== -1 && toIndex < tokens.length - 1) {
+    intent.action = "convert";
+    intent.target = tokens[toIndex + 1];
+    if (toIndex > 0) {
+      const potentialSource = tokens[toIndex - 1];
+      if (!["convert", "change", "turn", "make"].includes(potentialSource)) {
+        intent.source = potentialSource;
+      }
+    }
+  } else if (tokens.includes("convert") || tokens.includes("change") || tokens.includes("turn") || tokens.includes("make") || tokens.includes("need")) {
+    intent.action = "convert";
+    const formats = tokens.filter(t => ["jpg", "png", "pdf", "image", "video", "audio", "word", "excel", "powerpoint", "document", "webp", "gif", "mp4"].includes(t));
+    if (formats.length >= 2) {
+      intent.source = formats[0];
+      intent.target = formats[1];
+    } else if (formats.length === 1) {
+      intent.target = formats[0]; // "make png", target is usually what they want
+    }
+  }
+
+  // 2. Detect Actions
+  const actionKeywords = ["compress", "resize", "crop", "rotate", "merge", "split", "remove", "upscale", "enhance"];
+  for (const action of actionKeywords) {
+    if (tokens.includes(action) && !intent.action) {
+      intent.action = action;
+    }
+  }
+
+  // 3. Detect Source/Format if not conversion
+  if (!intent.action || intent.action !== "convert") {
+    const formats = tokens.filter(t => ["jpg", "png", "pdf", "image", "video", "audio", "word", "excel", "powerpoint", "document", "file"].includes(t));
+    if (formats.length > 0) {
+      intent.source = formats[0];
+    }
+  }
+
+  // 4. Detect Subject
+  if (tokens.includes("background") || tokens.includes("bg")) intent.subject = "background";
+  if (tokens.includes("watermark")) intent.subject = "watermark";
+
+  return intent;
 }
 
 export function matchTool(query: string): MatchResult {
@@ -142,109 +186,120 @@ export function matchTool(query: string): MatchResult {
     return { tools: [], score: 0 };
   }
 
+  const intent = parseIntent(normalizedQuery);
   const queryTokens = normalizedQuery.split(" ");
-  
-  // Format conversion detection
-  // convert X to Y, change X into Y
-  const convertPattern1 = /(?:convert|change|turn)\s+([a-z0-9]+)\s+(?:to|into|as)\s+([a-z0-9]+)/i;
-  // make Y from X
-  const convertPattern2 = /(?:make|create)\s+([a-z0-9]+)\s+from\s+([a-z0-9]+)/i;
-  
-  let detectedFormatPair = "";
-  const match1 = originalQuery.match(convertPattern1);
-  if (match1) {
-    detectedFormatPair = `${match1[1]}-to-${match1[2]}`;
-  } else {
-    const match2 = originalQuery.match(convertPattern2);
-    if (match2) {
-      detectedFormatPair = `${match2[2]}-to-${match2[1]}`;
-    }
-  }
 
   const scoredTools = TOOLS.map(tool => {
     let score = 0;
     const toolId = tool.id.toLowerCase();
     const toolTitle = normalize(tool.title);
-    const toolDesc = normalize(tool.description);
     const toolCategory = tool.category.toLowerCase();
-    const keywords = tool.keywords.map(k => normalize(k));
+    
+    const intentPatterns = (tool.intentPatterns || []).map(i => normalize(i));
 
-    // 1. Exact Name Match
+    // 1. Exact Title Match
     if (toolTitle === normalizedQuery) {
-      score += 100;
+      score = Math.max(score, 100);
+    } else if (toolTitle.includes(normalizedQuery) && normalizedQuery.length > 5) {
+      score = Math.max(score, 85);
     }
 
-    // 2. Specific Format Pair
-    if (detectedFormatPair && toolId === detectedFormatPair) {
-      score += 70;
+    // 2. Intent Parsing Logic
+    if (intent.action) {
+      if (intent.action === "convert" && intent.source && intent.target) {
+        const exactConversionId = `${intent.source}-to-${intent.target}`;
+        const imageFormats = ["png", "jpg", "jpeg", "webp", "gif", "avif"];
+        
+        if (toolId === exactConversionId) {
+          score = Math.max(score, 98);
+        } else if (toolId === `${intent.source}-to-image` && imageFormats.includes(intent.target)) {
+          score = Math.max(score, 90); // e.g. pdf to png -> pdf to image
+        } else if (toolId === `image-to-${intent.target}` && ["image"].includes(intent.source)) {
+          score = Math.max(score, 90); // e.g. image to png -> image to pdf (if target was pdf), or if it matches directly
+        } else if (toolId === `${intent.source}-converter` || toolId === `convert-${intent.source}`) {
+          score = Math.max(score, 85); // fallback to general converter
+        }
+      } else if (intent.action === "convert" && intent.target && !intent.source) {
+        if (toolId.endsWith(`-to-${intent.target}`)) {
+          score = Math.max(score, 85); // Any tool converting to the target
+        }
+      } else if (intent.action && intent.source) {
+        const specificActionId = `${intent.action}-${intent.source}`;
+        const mappedSource = ["document", "file"].includes(intent.source) ? "pdf" : intent.source;
+        const mappedActionId = `${intent.action}-${mappedSource}`;
+
+        if (toolId === specificActionId) {
+          score = Math.max(score, 98);
+        } else if (toolId === mappedActionId) {
+          score = Math.max(score, 96); // e.g. merge-document -> merge-pdf
+        } else if (toolId.includes(intent.action) && (toolCategory === intent.source || toolCategory === mappedSource)) {
+          score = Math.max(score, 90);
+        }
+      } else if (intent.action && intent.subject) {
+         const subjectId = `${intent.action}-${intent.subject}`;
+         if (toolId === subjectId) {
+           score = Math.max(score, 98);
+         }
+      }
     }
 
-    // 3. Strong Intent Phrase Match
-    const intentPhrases = INTENT_MAPPINGS[toolId] || [];
-    const hasIntentMatch = intentPhrases.some(phrase => {
-      const normPhrase = normalize(phrase);
-      return normalizedQuery.includes(normPhrase) || normPhrase.includes(normalizedQuery);
-    });
-    if (hasIntentMatch) {
-      score += 80;
+    // 3. Exact Intent Pattern Match (Fallbacks)
+    const exactIntentMatch = intentPatterns.some(phrase => normalizedQuery === phrase || normalizedQuery.includes(phrase));
+    if (exactIntentMatch) {
+      score = Math.max(score, 95);
     }
 
-    // 4. Keyword matches
+    // 4. Keyword & Token Matching
     let matchedKeywords = 0;
-    queryTokens.forEach(token => {
-      if (["to", "how", "can", "i", "from", "for"].includes(token)) return;
+    let categoryMatch = false;
 
+    queryTokens.forEach(token => {
+      if (token.length <= 2) return;
       if (toolTitle.includes(token)) {
-        score += 10;
+        score += 20; 
         matchedKeywords++;
-      } else if (keywords.some(k => k.includes(token))) {
-        score += 5;
-        matchedKeywords++;
-      } else if (toolDesc.includes(token)) {
-        score += 2;
+      } else if ((tool.keywords || []).map(k=>normalize(k)).some(k => k.includes(token))) {
+        score += 15; 
         matchedKeywords++;
       } else if (toolCategory === token) {
-        score += 10;
+        categoryMatch = true; 
+        score += 20;
       }
     });
 
-    if (matchedKeywords >= 2) {
-      score += 15; // Bonus for multiple matching keywords
+    if (categoryMatch && matchedKeywords > 0 && score < 70) {
+      score = 70; 
     }
 
-    // 5. Conflict Resolution (Compress vs Resize, etc.)
+    // Conflict Resolution adjustments for common vague queries
     if (toolId === "compress-image" || toolId === "compress-pdf" || toolId === "compress-video") {
-      if (normalizedQuery.match(/\b(mb|kb|file size|upload size|storage|heavy)\b/)) {
-        score += 30; // Strongly prefer compress if user mentions size in bytes
+      if (originalQuery.match(/\b(mb|kb|file size|size|heavy|reduce)\b/)) {
+        score += 25;
       }
     }
     
     if (toolId === "resize-image") {
-      if (normalizedQuery.match(/\b(width|height|pixels|px|dimensions|resolution|wide)\b/)) {
-        score += 30; // Strongly prefer resize if user mentions dimensions
+      if (originalQuery.match(/\b(width|height|pixels|px|dimensions|resolution|wide)\b/)) {
+        score += 25; 
       }
     }
 
     if (toolId === "image-upscaler") {
-      if (normalizedQuery.match(/\b(bigger|upscale|enlarge)\b/)) {
-        score += 30;
+      if (originalQuery.match(/\b(bigger|upscale|enlarge|enhance|clearer)\b/)) {
+        score += 25;
       }
     }
 
+    score = Math.min(score, 100);
     return { tool, score };
   });
 
-  // Sort descending
   scoredTools.sort((a, b) => b.score - a.score);
-
-  // Return the best matches
-  const topScore = scoredTools[0]?.score || 0;
   
-  // Filter out completely irrelevant tools (score <= 5)
-  const relevantTools = scoredTools.filter(t => t.score > 5).map(t => t.tool);
+  const topScore = scoredTools[0]?.score || 0;
+  // Dynamic threshold: If we have an excellent match, only return excellent matches.
+  const threshold = topScore >= 90 ? topScore - 5 : topScore - 15;
+  const topTools = scoredTools.filter(t => t.score >= threshold && t.score >= 40).map(t => t.tool);
 
-  return {
-    tools: relevantTools.slice(0, 3), // Return up to 3
-    score: topScore
-  };
+  return { tools: topTools.slice(0, 4), score: topScore };
 }
