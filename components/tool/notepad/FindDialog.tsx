@@ -5,7 +5,7 @@ import { X, Search, ChevronUp, ChevronDown } from "lucide-react";
 
 interface FindDialogProps {
   onClose: () => void;
-  editorRef: React.RefObject<HTMLTextAreaElement>;
+  editorRef: React.RefObject<HTMLTextAreaElement | null>;
   content: string;
 }
 

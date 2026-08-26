@@ -80,11 +80,11 @@ export function GlobalSearch({
             variant === "hero"
               ? "h-[64px] py-0 pl-12 pr-[160px] text-base leading-[64px] rounded-[18px] bg-white/95 focus:bg-white hover:border-blue-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/15 backdrop-blur-sm m-0 transition-all"
               : "py-2.5 pl-10 pr-4 text-sm rounded-full",
-            variant === "navbar" 
-              ? "bg-slate-50/50 border border-slate-200/50 backdrop-blur-sm shadow-sm focus:ring-2 focus:ring-blue-500/30 focus:border-blue-400 focus:bg-white/80 transition-all duration-200" 
+            variant === "navbar"
+              ? "bg-slate-50/50 border border-slate-200/50 backdrop-blur-sm shadow-sm focus:ring-2 focus:ring-blue-500/30 focus:border-blue-400 focus:bg-white/80 transition-all duration-200"
               : "",
-            variant === "filterBar" 
-              ? "bg-white focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500" 
+            variant === "filterBar"
+              ? "bg-white focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
               : ""
           )}
           placeholder={variant === "hero" ? "Search 100+ file tools..." : (variant === "navbar" ? "Search 100+ tools..." : "Search tools...")}

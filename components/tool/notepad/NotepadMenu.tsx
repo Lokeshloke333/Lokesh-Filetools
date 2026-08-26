@@ -47,7 +47,15 @@ export function NotepadMenu({
     setActiveMenu(null);
   };
 
-  const menuItems = {
+  type MenuItem = {
+    label?: string;
+    shortcut?: string;
+    action?: () => void;
+    icon?: React.ReactNode;
+    divider?: boolean;
+  };
+
+  const menuItems: Record<string, MenuItem[]> = {
     File: [
       { label: "New", shortcut: "Ctrl+N", action: () => onAction("new") },
       { label: "Open...", shortcut: "Ctrl+O", action: () => document.getElementById("notepad-file-input")?.click() },

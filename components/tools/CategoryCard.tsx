@@ -25,27 +25,36 @@ export function CategoryCard({ category, toolCount = 0, onClick, href }: Categor
 
   const content = (
     <>
-      <div className="absolute top-0 right-0 p-8 opacity-10 transform translate-x-4 -translate-y-4 group-hover:scale-110 transition-transform duration-500 pointer-events-none">
-        <Icon className="w-32 h-32" />
+      {/* Large low-opacity background icon */}
+      <div className="absolute top-0 right-0 p-6 opacity-10 transform translate-x-8 -translate-y-6 group-hover:scale-[1.2] group-hover:opacity-15 group-hover:-translate-x-4 transition-all duration-700 ease-out pointer-events-none">
+        <Icon className="w-48 h-48" />
       </div>
+
+      {/* Subtle glass top highlight */}
+      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
       
-      <div className="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center mb-4 backdrop-blur-sm relative z-10">
+      {/* Refined icon container */}
+      <div className="w-12 h-12 bg-white/10 border border-white/20 rounded-2xl flex items-center justify-center mb-3 backdrop-blur-md relative z-10 shadow-[0_4px_12px_rgba(0,0,0,0.1)] group-hover:scale-110 group-hover:bg-white/25 transition-all duration-500">
         <Icon className="w-6 h-6 text-white" />
       </div>
-      
-      <h3 className="text-xl font-bold mb-2 relative z-10">{category.title}</h3>
-      <p className="text-white/80 text-sm mb-6 flex-grow relative z-10">{category.description}</p>
-      
-      <div className="flex items-center justify-between mt-auto relative z-10 w-full">
-        <span className="bg-white/20 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-semibold">
-          {isComingSoon ? "Coming Soon" : `${toolCount} tools`}
+
+      <h3 className="text-xl font-bold mb-1 relative z-10 tracking-tight">{category.title}</h3>
+      <p className="text-white/80 text-[14px] leading-relaxed mb-4 flex-grow relative z-10 font-medium pr-4">{category.description}</p>
+
+      {/* Refined footer with arrow interaction */}
+      <div className="flex items-center justify-between mt-auto relative z-10 w-full pt-3 border-t border-white/10">
+        <span className="bg-white/10 hover:bg-white/20 transition-colors backdrop-blur-sm px-3 py-1 rounded-full text-xs font-bold tracking-wide border border-white/10 shadow-sm">
+          {isComingSoon ? "Coming Soon" : `${toolCount} Tools`}
         </span>
-        <ArrowRight className="w-5 h-5 text-white/70 group-hover:text-white group-hover:translate-x-1 transition-all" />
+        <div className="w-8 h-8 rounded-full flex items-center justify-center group-hover:bg-white/20 transition-colors duration-300">
+          <ArrowRight className="w-5 h-5 text-white/70 group-hover:text-white group-hover:translate-x-1 transition-all duration-300" />
+        </div>
       </div>
     </>
   );
 
-  const className = `group text-left relative flex flex-col h-full p-6 rounded-2xl bg-gradient-to-br ${category.gradient} text-white shadow-lg ${category.shadow} hover:shadow-xl hover:-translate-y-1 transition-all duration-300 overflow-hidden`;
+  // Soft layered shadows: shadow-lg base, hovering adds xl and category shadow glow
+  const className = `group text-left relative flex flex-col h-full p-5 sm:px-6 sm:py-5 rounded-[20px] bg-gradient-to-br ${category.gradient} text-white shadow-lg ${category.shadow} hover:shadow-2xl hover:shadow-black/10 hover:-translate-y-2 transition-all duration-500 ease-out overflow-hidden border border-white/10 hover:border-white/20`;
 
   if (href) {
     return (

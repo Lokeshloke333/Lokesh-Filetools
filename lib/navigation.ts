@@ -27,53 +27,43 @@ const createToolItem = (t: typeof TOOLS[0]) => ({
 });
 
 // Image Tools
-const imageTools = TOOLS.filter(t => t.category === "Image" && !t.isSubTool).map(createToolItem);
-const imageConversions = TOOLS.filter(t => t.category === "Image" && t.isSubTool).map(createToolItem);
+const imageTools = TOOLS.filter(t => t.category === "Image").map(createToolItem);
 
 // AI Tools
 const aiTools = TOOLS.filter(t => t.category === "AI").map(createToolItem);
 
 // PDF Tools
-// Automatically categorize "-to-" as conversions, except those marked as main tools.
-const pdfTools = TOOLS.filter(t => t.category === "PDF" && !t.id.includes("-to-")).map(createToolItem);
-const pdfConversions = TOOLS.filter(t => t.category === "PDF" && t.id.includes("-to-")).map(createToolItem);
+const pdfTools = TOOLS.filter(t => t.category === "PDF").map(createToolItem);
 
 // Video Tools
-const videoTools = TOOLS.filter(t => t.category === "Video" && !t.isSubTool).map(createToolItem);
-const videoConversions = TOOLS.filter(t => t.category === "Video" && t.isSubTool).map(createToolItem);
+const videoTools = TOOLS.filter(t => t.category === "Video").map(createToolItem);
 
 // Audio Tools
-const audioTools = TOOLS.filter(t => t.category === "Audio" && !t.isSubTool).map(createToolItem);
-const audioConversions = TOOLS.filter(t => t.category === "Audio" && t.isSubTool).map(createToolItem);
+const audioTools = TOOLS.filter(t => t.category === "Audio").map(createToolItem);
 
 // Utilities Tools
-const utilitiesTools = TOOLS.filter(t => t.category === "Utilities" && !t.isSubTool).map(createToolItem);
-const utilitiesConversions = TOOLS.filter(t => t.category === "Utilities" && t.isSubTool).map(createToolItem);
+const utilitiesTools = TOOLS.filter(t => t.category === "Utilities").map(createToolItem);
 
 export const navigationData: Category[] = [
   {
     title: "Image Tools",
     icon: ImageIcon,
     items: imageTools,
-    conversionItems: imageConversions,
   },
   {
     title: "PDF Tools",
     icon: FileText,
     items: pdfTools,
-    conversionItems: pdfConversions,
   },
   {
     title: "Video Tools",
     icon: Video,
     items: videoTools,
-    conversionItems: videoConversions,
   },
   {
     title: "Audio Tools",
     icon: Headphones,
     items: audioTools,
-    conversionItems: audioConversions,
   },
   {
     title: "AI Tools",
@@ -84,6 +74,5 @@ export const navigationData: Category[] = [
     title: "Utilities",
     icon: Wand2,
     items: utilitiesTools,
-    conversionItems: utilitiesConversions,
   }
 ];

@@ -136,20 +136,6 @@ export function ToolsDirectory() {
 
       {/* 2. Dynamic Categories Section */}
       <Container className={selectedCategory === "All Tools" ? "pt-10" : "pt-2"}>
-        <AnimatePresence mode="wait">
-          {selectedCategory === "All Tools" && (
-            <motion.div
-              key="featured-categories"
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.2 }}
-            >
-              <FeaturedCategories onSelectCategory={handleSelectCategory} toolCounts={toolCounts} />
-            </motion.div>
-          )}
-        </AnimatePresence>
-        
         <div id="all-tools-grid" className={`scroll-mt-40 mb-16 ${selectedCategory === "All Tools" ? "mt-8" : "mt-2"}`}>
           
           {/* Section Heading with Dynamic Title and Clear Button */}
