@@ -8,6 +8,7 @@ import { getOrganizationSchema, getWebSiteSchema } from "@/lib/seo/schema";
 import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
 import { MicrosoftClarity } from "@/components/analytics/MicrosoftClarity";
 import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import { FileinatorAssistant } from "@/components/assistant/FileinatorAssistant";
 
 const inter = Inter({ 
@@ -123,6 +124,7 @@ export default function RootLayout({
         <GoogleAnalytics />
         <MicrosoftClarity />
         <Analytics />
+        <SpeedInsights />
         <FileinatorAssistant />
       </body>
     </html>
