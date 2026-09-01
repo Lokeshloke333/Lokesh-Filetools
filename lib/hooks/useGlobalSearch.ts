@@ -1,6 +1,7 @@
 import { useState, useEffect, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { TOOLS, ToolDefinition } from "@/lib/tools";
+import { matchTool } from "@/lib/assistant/toolMatcher";
 
 export interface UseGlobalSearchOptions {
   initialValue?: string;
@@ -30,16 +31,8 @@ export function useGlobalSearch({
   const searchResults = useMemo(() => {
     if (query.trim().length < 2) return [];
 
-    const lowerQuery = query.toLowerCase();
-
-    return TOOLS.filter((tool) => {
-      const matchTitle = tool.title.toLowerCase().includes(lowerQuery);
-      const matchDesc = tool.description.toLowerCase().includes(lowerQuery);
-      const matchCat = tool.category.toLowerCase().includes(lowerQuery);
-      const matchKeywords = tool.keywords.some(k => k.toLowerCase().includes(lowerQuery));
-
-      return matchTitle || matchDesc || matchCat || matchKeywords;
-    });
+    const result = matchTool(query);
+    return result.tools;
   }, [query]);
 
   // Control dropdown visibility

@@ -21,6 +21,7 @@ export interface ToolDefinition {
   isSubTool?: boolean;
   synonyms?: string[];
   intentPatterns?: string[];
+    aliases?: string[];
 }
 
 export const TOOLS: ToolDefinition[] = [
@@ -32,7 +33,6 @@ export const TOOLS: ToolDefinition[] = [
     description: "Convert JPG images to PNG format with transparency.",
     category: "Image",
     keywords: ["jpg to png", "convert", "image"],
-    synonyms: ["jpg to png converter"],
     intentPatterns: ["convert jpg to png","change jpg into png","turn jpeg into png","make png from jpg","jpg as png"],
     href: "/jpg-to-png",
     icon: FileDown,
@@ -42,14 +42,14 @@ export const TOOLS: ToolDefinition[] = [
     popular: true,
     isSubTool: true,
     relatedToolIds: ["convert-image", "png-to-jpg"],
-  },
+      aliases: ["jpg to png", "convert jpg to png", "jpg 2 png", "jpg png", "jpg to png converter"]
+},
   {
     id: "png-to-jpg",
     title: "PNG to JPG",
     description: "Convert PNG images to JPG format.",
     category: "Image",
     keywords: ["png to jpg", "convert", "image"],
-    synonyms: ["png to jpg converter"],
     intentPatterns: ["convert png to jpg","change png into jpg","turn png into jpeg","make jpg from png"],
     href: "/png-to-jpg",
     icon: FileDown,
@@ -59,14 +59,14 @@ export const TOOLS: ToolDefinition[] = [
     popular: true,
     isSubTool: true,
     relatedToolIds: ["convert-image", "jpg-to-png"],
-  },
+      aliases: ["png to jpg", "convert png to jpg", "png 2 jpg", "png jpg", "png to jpg converter"]
+},
   {
     id: "webp-to-png",
     title: "WEBP to PNG",
     description: "Convert WEBP images to PNG format.",
     category: "Image",
     keywords: ["webp to png", "convert", "image"],
-    synonyms: ["webp to png converter"],
     intentPatterns: ["convert webp to png","change webp into png","make png from webp","turn webp into png"],
     href: "/webp-to-png",
     icon: FileDown,
@@ -76,14 +76,14 @@ export const TOOLS: ToolDefinition[] = [
     popular: false,
     isSubTool: true,
     relatedToolIds: ["convert-image"],
-  },
+      aliases: ["webp to png", "convert webp to png", "webp 2 png", "webp png", "webp to png converter"]
+},
   {
     id: "png-to-webp",
     title: "PNG to WEBP",
     description: "Convert PNG images to WEBP format.",
     category: "Image",
     keywords: ["png to webp", "convert", "image"],
-    synonyms: ["png to webp converter"],
     intentPatterns: ["convert png to webp","change png into webp","make webp from png","turn png into webp"],
     href: "/png-to-webp",
     icon: FileDown,
@@ -93,14 +93,14 @@ export const TOOLS: ToolDefinition[] = [
     popular: false,
     isSubTool: true,
     relatedToolIds: ["convert-image"],
-  },
+      aliases: ["png to webp", "convert png to webp", "png 2 webp", "png webp", "png to webp converter"]
+},
   {
     id: "jpg-to-webp",
     title: "JPG to WEBP",
     description: "Convert JPG images to WEBP format.",
     category: "Image",
     keywords: ["jpg to webp", "convert", "image"],
-    synonyms: ["jpg to webp converter"],
     intentPatterns: ["convert jpg to webp","change jpg into webp","make webp from jpg","turn jpg into webp"],
     href: "/jpg-to-webp",
     icon: FileDown,
@@ -110,14 +110,14 @@ export const TOOLS: ToolDefinition[] = [
     popular: false,
     isSubTool: true,
     relatedToolIds: ["convert-image"],
-  },
+      aliases: ["jpg to webp", "convert jpg to webp", "jpg 2 webp", "jpg webp", "jpg to webp converter"]
+},
   {
     id: "webp-to-jpg",
     title: "WEBP to JPG",
     description: "Convert WEBP images to JPG format.",
     category: "Image",
     keywords: ["webp to jpg", "convert", "image"],
-    synonyms: ["webp to jpg converter"],
     intentPatterns: ["convert webp to jpg","change webp into jpg","make jpg from webp","turn webp into jpg"],
     href: "/webp-to-jpg",
     icon: FileDown,
@@ -127,14 +127,14 @@ export const TOOLS: ToolDefinition[] = [
     popular: false,
     isSubTool: true,
     relatedToolIds: ["convert-image"],
-  },
+      aliases: ["webp to jpg", "convert webp to jpg", "webp 2 jpg", "webp jpg", "webp to jpg converter"]
+},
   {
     id: "avif-to-jpg",
     title: "AVIF to JPG",
     description: "Convert AVIF images to JPG format.",
     category: "Image",
     keywords: ["avif to jpg", "convert", "image"],
-    synonyms: ["avif to jpg converter"],
     intentPatterns: ["convert avif to jpg","change avif into jpg","make jpg from avif","turn avif into jpg"],
     href: "/avif-to-jpg",
     icon: FileDown,
@@ -144,14 +144,14 @@ export const TOOLS: ToolDefinition[] = [
     popular: false,
     isSubTool: true,
     relatedToolIds: ["convert-image"],
-  },
+      aliases: ["avif to jpg", "convert avif to jpg", "avif 2 jpg", "avif jpg", "avif to jpg converter"]
+},
   {
     id: "jpg-to-avif",
     title: "JPG to AVIF",
     description: "Convert JPG images to AVIF format.",
     category: "Image",
     keywords: ["jpg to avif", "convert", "image"],
-    synonyms: ["jpg to avif converter"],
     intentPatterns: ["convert jpg to avif","change jpg into avif","make avif from jpg","turn jpg into avif"],
     href: "/jpg-to-avif",
     icon: FileDown,
@@ -161,14 +161,14 @@ export const TOOLS: ToolDefinition[] = [
     popular: false,
     isSubTool: true,
     relatedToolIds: ["convert-image"],
-  },
+      aliases: ["jpg to avif", "convert jpg to avif", "jpg 2 avif", "jpg avif", "jpg to avif converter"]
+},
   {
     id: "bmp-to-png",
     title: "BMP to PNG",
     description: "Convert BMP images to PNG format.",
     category: "Image",
     keywords: ["bmp to png", "convert", "image"],
-    synonyms: ["bmp to png converter"],
     intentPatterns: ["convert bmp to png","change bmp into png","make png from bmp","turn bmp into png"],
     href: "/bmp-to-png",
     icon: FileDown,
@@ -178,14 +178,14 @@ export const TOOLS: ToolDefinition[] = [
     popular: false,
     isSubTool: true,
     relatedToolIds: ["convert-image"],
-  },
+      aliases: ["bmp to png", "convert bmp to png", "bmp 2 png", "bmp png", "bmp to png converter"]
+},
   {
     id: "gif-to-png",
     title: "GIF to PNG",
     description: "Convert GIF images to PNG format.",
     category: "Image",
     keywords: ["gif to png", "convert", "image"],
-    synonyms: ["gif to png converter"],
     intentPatterns: ["convert gif to png","change gif into png","make png from gif","turn gif into png"],
     href: "/gif-to-png",
     icon: FileDown,
@@ -195,7 +195,8 @@ export const TOOLS: ToolDefinition[] = [
     popular: false,
     isSubTool: true,
     relatedToolIds: ["convert-image"],
-  },
+      aliases: ["gif to png", "convert gif to png", "gif 2 png", "gif png", "gif to png converter"]
+},
   {
     id: "compress-image",
     title: "Compress Image",
@@ -203,7 +204,6 @@ export const TOOLS: ToolDefinition[] = [
     category: "Image",
     relatedToolIds: ["rotate-image","avif-to-jpg","webp-to-png","crop-image"],
     keywords: ["compress", "image", "reduce", "size", "tiny", "jpg", "png", "webp", "optimize"],
-    synonyms: [],
     intentPatterns: ["make image smaller","reduce image size","shrink image","reduce photo size","compress picture","make photo smaller","optimize image","reduce image file size","image is too large","make this image lightweight","compress image","image compressor","lower image size","reduce jpg size","reduce png size"],
     href: "/compress-image",
     icon: ImageDown,
@@ -211,7 +211,8 @@ export const TOOLS: ToolDefinition[] = [
     status: "active",
     featured: true,
     popular: true,
-  },
+      aliases: ["compress image", "image compress", "compressing image", "image compresser", "compress img", "compress pics", "img compress"]
+},
   {
     id: "resize-image",
     title: "Resize Image",
@@ -219,7 +220,6 @@ export const TOOLS: ToolDefinition[] = [
     category: "Image",
     relatedToolIds: ["avif-to-jpg","jpg-to-webp","webp-to-png","compress-image"],
     keywords: ["resize", "image", "dimensions", "scale", "width", "height", "pixel", "resolution"],
-    synonyms: [],
     intentPatterns: ["change image dimensions","resize photo","change photo size","set image width","set image height","change resolution","make image 1000px wide","reduce image dimensions","pixels wide"],
     href: "/resize-image",
     icon: Maximize,
@@ -227,7 +227,8 @@ export const TOOLS: ToolDefinition[] = [
     status: "active",
     featured: true,
     popular: true,
-  },
+      aliases: ["resize image", "image resize", "resizing image", "image resizer", "resize img", "resize pics", "img resize"]
+},
   {
     id: "crop-image",
     title: "Crop Image",
@@ -235,7 +236,6 @@ export const TOOLS: ToolDefinition[] = [
     category: "Image",
     relatedToolIds: ["jpg-to-png","bmp-to-png","avif-to-jpg","webp-to-png"],
     keywords: ["crop", "image", "cut", "trim", "ratio", "square", "aspect"],
-    synonyms: [],
     intentPatterns: [],
     href: "/crop-image",
     icon: Crop,
@@ -243,7 +243,8 @@ export const TOOLS: ToolDefinition[] = [
     status: "active",
     featured: true,
     popular: true,
-  },
+      aliases: ["crop image", "image crop", "croping image", "image croper", "crop img", "crop pics", "img crop"]
+},
   {
     id: "rotate-image",
     title: "Rotate Image",
@@ -251,7 +252,6 @@ export const TOOLS: ToolDefinition[] = [
     category: "Image",
     relatedToolIds: ["jpg-to-webp","jpg-to-avif","jpg-to-png","compress-image"],
     keywords: ["rotate", "image", "flip", "turn", "degree", "angle", "upside down"],
-    synonyms: [],
     intentPatterns: [],
     href: "/rotate-image",
     icon: RotateCw,
@@ -259,7 +259,8 @@ export const TOOLS: ToolDefinition[] = [
     status: "active",
     featured: true,
     popular: true,
-  },
+      aliases: ["rotate image", "image rotate", "rotating image", "image rotater", "rotate img", "rotate pics", "img rotate"]
+},
   {
     id: "convert-image",
     title: "Convert Image",
@@ -267,7 +268,6 @@ export const TOOLS: ToolDefinition[] = [
     category: "Image",
     relatedToolIds: ["gif-to-png","bmp-to-png","resize-image","rotate-image"],
     keywords: ["convert", "image", "format", "change", "jpg", "png", "webp", "avif", "gif"],
-    synonyms: [],
     intentPatterns: [],
     href: "/convert-image",
     icon: FileDown,
@@ -275,7 +275,8 @@ export const TOOLS: ToolDefinition[] = [
     status: "active",
     featured: true,
     popular: true,
-  },
+      aliases: ["convert image", "image convert", "convert img", "convert pics", "img convert"]
+},
 
   // PDF TOOLS
   {
@@ -285,7 +286,6 @@ export const TOOLS: ToolDefinition[] = [
     category: "PDF",
     relatedToolIds: ["pdf-to-excel","ppt-to-pdf","excel-to-pdf","rotate-pdf"],
     keywords: ["compress", "pdf", "reduce", "size", "document", "optimize"],
-    synonyms: [],
     intentPatterns: ["make pdf smaller","reduce pdf size","shrink pdf","compress document","reduce document size","pdf is too large","make pdf lightweight","optimize pdf","compress pdf","pdf compressor","pdf too large"],
     href: "/compress-pdf",
     icon: FileText,
@@ -293,7 +293,8 @@ export const TOOLS: ToolDefinition[] = [
     status: "active",
     featured: true,
     popular: true,
-  },
+      aliases: ["compress pdf", "pdf compress", "compressing pdf", "pdf compresser", "compress pdfs"]
+},
   {
     id: "merge-pdf",
     title: "Merge PDF",
@@ -301,7 +302,6 @@ export const TOOLS: ToolDefinition[] = [
     category: "PDF",
     relatedToolIds: ["split-pdf","rotate-pdf","pdf-to-word","protect-pdf"],
     keywords: ["merge", "pdf", "combine", "join", "together", "document"],
-    synonyms: [],
     intentPatterns: ["combine pdfs","join pdf files","put pdfs together","merge documents","combine multiple pdfs","join two pdfs","combine these pdfs","merge pdf","combine pdf","join pdf","join pdfs"],
     href: "/merge-pdf",
     icon: Layers,
@@ -309,7 +309,8 @@ export const TOOLS: ToolDefinition[] = [
     status: "active",
     featured: true,
     popular: true,
-  },
+      aliases: ["pdf merge", "merge pdf", "combine pdf", "combine PDFs", "combine pdfs", "join pdf", "join PDFs", "join pdfs", "pdf combiner", "merge documents", "merge docs", "combine docs", "combine documents", "join documents"]
+},
   {
     id: "split-pdf",
     title: "Split PDF",
@@ -317,7 +318,6 @@ export const TOOLS: ToolDefinition[] = [
     category: "PDF",
     relatedToolIds: ["pdf-to-word","pdf-to-ppt","pdf-to-excel","word-to-pdf"],
     keywords: ["split", "pdf", "extract", "separate", "pages", "divide"],
-    synonyms: [],
     intentPatterns: ["split pdf","divide pdf","separate pdf pages","extract pages from pdf","break pdf into parts","separate pdf","extract pdf pages","extract pages","remove pages from pdf"],
     href: "/split-pdf",
     icon: Scissors,
@@ -325,7 +325,8 @@ export const TOOLS: ToolDefinition[] = [
     status: "active",
     featured: false,
     popular: true,
-  },
+      aliases: ["split pdf", "pdf split", "split pdfs"]
+},
   {
     id: "unlock-pdf",
     title: "Unlock PDF",
@@ -333,7 +334,6 @@ export const TOOLS: ToolDefinition[] = [
     category: "PDF",
     relatedToolIds: ["compress-pdf","pdf-to-image","organize-pdf","merge-pdf"],
     keywords: ["unlock", "pdf", "password", "decrypt", "remove", "protection", "security"],
-    synonyms: [],
     intentPatterns: ["unlock pdf","remove pdf password","remove password protection","open locked pdf","remove pdf security"],
     href: "/unlock-pdf",
     icon: Unlock,
@@ -341,7 +341,8 @@ export const TOOLS: ToolDefinition[] = [
     status: "active",
     featured: false,
     popular: true,
-  },
+      aliases: ["unlock pdf", "pdf unlock", "unlocking pdf", "pdf unlocker", "unlock pdfs"]
+},
   {
     id: "protect-pdf",
     title: "Protect PDF",
@@ -349,7 +350,6 @@ export const TOOLS: ToolDefinition[] = [
     category: "PDF",
     relatedToolIds: ["excel-to-pdf","delete-pages","pdf-to-excel","pdf-to-image"],
     keywords: ["protect", "pdf", "password", "encrypt", "secure", "permissions", "lock"],
-    synonyms: [],
     intentPatterns: ["password protect pdf","secure pdf","lock pdf","add password to pdf","protect document"],
     href: "/protect-pdf",
     icon: Lock,
@@ -357,7 +357,8 @@ export const TOOLS: ToolDefinition[] = [
     status: "active",
     featured: false,
     popular: true,
-  },
+      aliases: ["protect pdf", "pdf protect", "protect pdfs"]
+},
   {
     id: "rotate-pdf",
     title: "Rotate PDF",
@@ -365,7 +366,6 @@ export const TOOLS: ToolDefinition[] = [
     category: "PDF",
     relatedToolIds: ["pdf-to-excel","pdf-to-ppt","ppt-to-pdf","watermark-pdf"],
     keywords: ["rotate", "pdf", "turn", "pages", "degree", "orientation"],
-    synonyms: [],
     intentPatterns: ["rotate pdf","turn pdf pages","change pdf orientation","rotate document"],
     href: "/rotate-pdf",
     icon: RotateCw,
@@ -373,7 +373,8 @@ export const TOOLS: ToolDefinition[] = [
     status: "active",
     featured: false,
     popular: true,
-  },
+      aliases: ["rotate pdf", "pdf rotate", "rotating pdf", "pdf rotater", "rotate pdfs"]
+},
   {
     id: "delete-pages",
     title: "Delete Pages",
@@ -381,7 +382,6 @@ export const TOOLS: ToolDefinition[] = [
     category: "PDF",
     relatedToolIds: ["pdf-to-word","excel-to-pdf","split-pdf","unlock-pdf"],
     keywords: ["delete", "remove", "pages", "extract", "cut", "pdf", "discard"],
-    synonyms: [],
     intentPatterns: ["remove pages from pdf","delete pdf pages","take out pages","remove page","delete specific pages"],
     href: "/delete-pages",
     icon: Scissors,
@@ -389,7 +389,8 @@ export const TOOLS: ToolDefinition[] = [
     status: "active",
     featured: false,
     popular: true,
-  },
+      aliases: ["delete pages", "pages delete", "deleting pages", "pages deleter"]
+},
   {
     id: "organize-pdf",
     title: "Organize PDF",
@@ -397,7 +398,6 @@ export const TOOLS: ToolDefinition[] = [
     category: "PDF",
     relatedToolIds: ["merge-pdf","excel-to-pdf","protect-pdf","unlock-pdf"],
     keywords: ["organize", "sort", "reorder", "delete", "rotate", "pdf", "arrange"],
-    synonyms: [],
     intentPatterns: [],
     href: "/organize-pdf",
     icon: Layers,
@@ -405,7 +405,8 @@ export const TOOLS: ToolDefinition[] = [
     status: "active",
     featured: true,
     popular: true,
-  },
+      aliases: ["organize pdf", "pdf organize", "organizing pdf", "pdf organizer", "organize pdfs"]
+},
   {
     id: "watermark-pdf",
     title: "Watermark PDF",
@@ -413,7 +414,6 @@ export const TOOLS: ToolDefinition[] = [
     category: "PDF",
     relatedToolIds: ["image-to-pdf","delete-pages","pdf-to-image","protect-pdf"],
     keywords: ["watermark", "stamp", "brand", "text", "image", "pdf", "overlay"],
-    synonyms: [],
     intentPatterns: ["add watermark to pdf","watermark my pdf","put logo on pdf","add text watermark"],
     href: "/watermark-pdf",
     icon: Type,
@@ -421,7 +421,8 @@ export const TOOLS: ToolDefinition[] = [
     status: "active",
     featured: false,
     popular: true,
-  },
+      aliases: ["watermark pdf", "pdf watermark", "watermarking pdf", "pdf watermarker", "watermark pdfs"]
+},
   {
     id: "image-to-pdf",
     title: "Image to PDF",
@@ -429,7 +430,6 @@ export const TOOLS: ToolDefinition[] = [
     category: "PDF",
     relatedToolIds: ["pdf-to-image","watermark-pdf","merge-pdf","organize-pdf"],
     keywords: ["jpg to pdf", "convert", "image to pdf", "png to pdf", "document"],
-    synonyms: ["image to pdf converter"],
     intentPatterns: ["convert image to pdf","make pdf from images","turn jpg into pdf","create pdf from photos"],
     href: "/image-to-pdf",
     icon: FileImage,
@@ -437,7 +437,8 @@ export const TOOLS: ToolDefinition[] = [
     status: "active",
     featured: false,
     popular: false,
-  },
+      aliases: ["image to pdf", "img to pdf", "image pdf", "jpg to pdf", "png to pdf", "convert image to pdf", "images to pdf", "image to pdf converter"]
+},
   {
     id: "pdf-to-image",
     title: "PDF to Image",
@@ -445,7 +446,6 @@ export const TOOLS: ToolDefinition[] = [
     category: "PDF",
     relatedToolIds: ["image-to-pdf","rotate-pdf","pdf-to-ppt","protect-pdf"],
     keywords: ["pdf to jpg", "convert", "pdf to image", "pdf to png", "extract", "document"],
-    synonyms: ["pdf to image converter"],
     intentPatterns: ["convert pdf to image","turn pdf into jpg","turn pdf into png","save pdf pages as images"],
     href: "/pdf-to-image",
     icon: FileText,
@@ -453,7 +453,8 @@ export const TOOLS: ToolDefinition[] = [
     status: "active",
     featured: false,
     popular: false,
-  },
+      aliases: ["pdf to image", "convert pdf to image", "pdf 2 image", "pdf image", "pdf to image converter"]
+},
   {
     id: "word-to-pdf",
     title: "Word to PDF",
@@ -461,7 +462,6 @@ export const TOOLS: ToolDefinition[] = [
     category: "PDF",
     relatedToolIds: ["organize-pdf","delete-pages","split-pdf","pdf-to-excel"],
     keywords: ["word to pdf", "docx to pdf", "convert word to pdf", "doc to pdf", "online word converter", "convert word", "doc", "docx"],
-    synonyms: ["word to pdf converter"],
     intentPatterns: ["convert word to pdf","change word into pdf","make pdf from word","turn word into pdf"],
     href: "/word-to-pdf",
     icon: FileText,
@@ -469,7 +469,8 @@ export const TOOLS: ToolDefinition[] = [
     status: "active",
     featured: true,
     popular: true,
-  },
+      aliases: ["word to pdf", "convert word to pdf", "word 2 pdf", "word pdf", "word to pdf converter"]
+},
   {
     id: "pdf-to-word",
     title: "PDF to Word",
@@ -477,7 +478,6 @@ export const TOOLS: ToolDefinition[] = [
     category: "PDF",
     relatedToolIds: ["excel-to-pdf","pdf-to-ppt","pdf-to-image","unlock-pdf"],
     keywords: ["pdf to word", "pdf to docx", "convert pdf to word", "online pdf converter", "pdf to editable word", "free pdf to docx"],
-    synonyms: ["pdf to word converter"],
     intentPatterns: ["convert pdf to word","change pdf into word","make word from pdf","turn pdf into word"],
     href: "/pdf-to-word",
     icon: FileText,
@@ -485,7 +485,8 @@ export const TOOLS: ToolDefinition[] = [
     status: "active",
     featured: true,
     popular: true,
-  },
+      aliases: ["pdf to word", "convert pdf to word", "pdf 2 word", "pdf word", "pdf to word converter"]
+},
 
 
   // VIDEO TOOLS
@@ -496,7 +497,6 @@ export const TOOLS: ToolDefinition[] = [
     category: "Video",
     relatedToolIds: ["trim-video","merge-video","convert-video","mov-to-mp4"],
     keywords: ["compress", "video", "reduce", "size", "mp4", "optimize"],
-    synonyms: [],
     intentPatterns: ["make video smaller","reduce video size","compress video","shrink video","video file is too large"],
     href: "/compress-video",
     icon: FileVideo,
@@ -504,7 +504,8 @@ export const TOOLS: ToolDefinition[] = [
     status: "active",
     featured: true,
     popular: true,
-  },
+      aliases: ["compress video", "video compress", "compressing video", "video compresser", "compress vid", "compress mp4"]
+},
   {
     id: "convert-video",
     title: "Convert Video",
@@ -512,7 +513,6 @@ export const TOOLS: ToolDefinition[] = [
     category: "Video",
     relatedToolIds: ["merge-video","rotate-video","mp4-to-mp3","mov-to-mp4"],
     keywords: ["convert", "video", "mp4", "avi", "mov", "format"],
-    synonyms: [],
     intentPatterns: [],
     href: "/convert-video",
     icon: Video,
@@ -520,14 +520,14 @@ export const TOOLS: ToolDefinition[] = [
     status: "active",
     featured: true,
     popular: true,
-  },
+      aliases: ["convert video", "video convert", "convert vid", "convert mp4"]
+},
   {
     id: "remove-watermark",
     title: "Remove Watermark",
     description: "Remove unwanted logos and watermarks from videos by selecting the area directly.",
     category: "Video",
     keywords: ["remove watermark", "video watermark remover", "delogo", "remove logo"],
-    synonyms: [],
     intentPatterns: [],
     href: "/remove-watermark",
     icon: Wand2,
@@ -536,7 +536,8 @@ export const TOOLS: ToolDefinition[] = [
     featured: false,
     popular: true,
     relatedToolIds: ["trim-video", "crop-video", "compress-video", "convert-video"],
-  },
+      aliases: ["remove watermark", "watermark remove", "removing watermark", "watermark remover"]
+},
   {
     id: "trim-video",
     title: "Trim Video",
@@ -544,7 +545,6 @@ export const TOOLS: ToolDefinition[] = [
     category: "Video",
     relatedToolIds: ["crop-video","rotate-video","mp4-to-mp3","convert-video"],
     keywords: ["trim", "video", "cut", "crop", "shorten"],
-    synonyms: [],
     intentPatterns: ["cut video","shorten video","remove part of video","trim video","cut beginning of video","cut end of video","cut the first 10 seconds"],
     href: "/trim-video",
     icon: Scissors,
@@ -552,7 +552,8 @@ export const TOOLS: ToolDefinition[] = [
     status: "active",
     featured: true,
     popular: true,
-  },
+      aliases: ["trim video", "video trim", "triming video", "video trimer", "trim vid", "trim mp4"]
+},
   {
     id: "crop-video",
     title: "Crop Video",
@@ -560,7 +561,6 @@ export const TOOLS: ToolDefinition[] = [
     category: "Video",
     relatedToolIds: ["trim-video","merge-video","rotate-video","compress-video"],
     keywords: ["crop", "video", "resize", "aspect ratio", "dimensions"],
-    synonyms: [],
     intentPatterns: [],
     href: "/crop-video",
     icon: Crop,
@@ -568,7 +568,8 @@ export const TOOLS: ToolDefinition[] = [
     status: "active",
     featured: false,
     popular: true,
-  },
+      aliases: ["crop video", "video crop", "croping video", "video croper", "crop vid", "crop mp4"]
+},
   {
     id: "merge-video",
     title: "Merge Video",
@@ -576,7 +577,6 @@ export const TOOLS: ToolDefinition[] = [
     category: "Video",
     relatedToolIds: ["mp4-to-mp3","trim-video","convert-video","rotate-video"],
     keywords: ["merge", "video", "combine", "join"],
-    synonyms: [],
     intentPatterns: ["combine videos","join videos","put videos together","merge clips","join these videos"],
     href: "/merge-video",
     icon: Layers,
@@ -584,7 +584,8 @@ export const TOOLS: ToolDefinition[] = [
     status: "active",
     featured: false,
     popular: true,
-  },
+      aliases: ["merge video", "video merge", "merging video", "video merger", "merge vid", "merge mp4"]
+},
   {
     id: "rotate-video",
     title: "Rotate Video",
@@ -592,7 +593,6 @@ export const TOOLS: ToolDefinition[] = [
     category: "Video",
     relatedToolIds: ["compress-video","mov-to-mp4","merge-video","trim-video"],
     keywords: ["rotate", "video", "flip", "turn", "angle"],
-    synonyms: [],
     intentPatterns: ["rotate video","turn video","change video orientation"],
     href: "/rotate-video",
     icon: RefreshCw,
@@ -600,7 +600,8 @@ export const TOOLS: ToolDefinition[] = [
     status: "active",
     featured: false,
     popular: false,
-  },
+      aliases: ["rotate video", "video rotate", "rotating video", "video rotater", "rotate vid", "rotate mp4"]
+},
   // Sub-tools for Video Conversions
   {
     id: "video-to-gif",
@@ -609,7 +610,6 @@ export const TOOLS: ToolDefinition[] = [
     category: "Video",
     relatedToolIds: ["mp4-to-mp3","compress-video","rotate-video","webm-to-mp4"],
     keywords: ["mp4 to gif", "convert", "video"],
-    synonyms: ["video to gif converter"],
     intentPatterns: ["convert video to gif","change video into gif","make gif from video","turn video into gif"],
     href: "/video-to-gif",
     icon: FileVideo,
@@ -618,7 +618,8 @@ export const TOOLS: ToolDefinition[] = [
     featured: false,
     popular: true,
     isSubTool: true,
-  },
+      aliases: ["video to gif", "convert video to gif", "video 2 gif", "video gif", "video to gif converter"]
+},
   {
     id: "mp4-to-mp3",
     title: "MP4 to MP3",
@@ -626,7 +627,6 @@ export const TOOLS: ToolDefinition[] = [
     category: "Video",
     relatedToolIds: ["trim-video","rotate-video","mov-to-mp4","convert-video"],
     keywords: ["mp4 to mp3", "extract", "audio"],
-    synonyms: ["mp4 to mp3 converter"],
     intentPatterns: ["extract audio from mp4","get audio from video","convert mp4 to mp3","turn video into mp3"],
     href: "/mp4-to-mp3",
     icon: FileVideo,
@@ -635,7 +635,8 @@ export const TOOLS: ToolDefinition[] = [
     featured: false,
     popular: true,
     isSubTool: true,
-  },
+      aliases: ["mp4 to mp3", "convert mp4 to mp3", "mp4 2 mp3", "mp4 mp3", "mp4 to mp3 converter"]
+},
   {
     id: "webm-to-mp4",
     title: "WEBM to MP4",
@@ -643,7 +644,6 @@ export const TOOLS: ToolDefinition[] = [
     category: "Video",
     relatedToolIds: ["convert-video","trim-video","compress-video","video-to-gif"],
     keywords: ["webm to mp4", "convert", "video"],
-    synonyms: ["webm to mp4 converter"],
     intentPatterns: ["convert webm to mp4","change webm into mp4","make mp4 from webm","turn webm into mp4"],
     href: "/webm-to-mp4",
     icon: FileVideo,
@@ -652,7 +652,8 @@ export const TOOLS: ToolDefinition[] = [
     featured: false,
     popular: true,
     isSubTool: true,
-  },
+      aliases: ["webm to mp4", "convert webm to mp4", "webm 2 mp4", "webm mp4", "webm to mp4 converter"]
+},
   {
     id: "mov-to-mp4",
     title: "MOV to MP4",
@@ -660,7 +661,6 @@ export const TOOLS: ToolDefinition[] = [
     category: "Video",
     relatedToolIds: ["compress-video","mp4-to-mp3","trim-video","video-to-gif"],
     keywords: ["mov to mp4", "convert", "video"],
-    synonyms: ["mov to mp4 converter"],
     intentPatterns: ["convert mov to mp4","change mov to mp4","turn mov into mp4","make mp4 from mov","convert apple video to mp4"],
     href: "/mov-to-mp4",
     icon: FileVideo,
@@ -669,7 +669,8 @@ export const TOOLS: ToolDefinition[] = [
     featured: false,
     popular: true,
     isSubTool: true,
-  },
+      aliases: ["mov to mp4", "convert mov to mp4", "mov 2 mp4", "mov mp4", "mov to mp4 converter"]
+},
 
   // AUDIO TOOLS
   {
@@ -679,7 +680,6 @@ export const TOOLS: ToolDefinition[] = [
     category: "Audio",
     relatedToolIds: ["extract-audio","flac-to-mp3","convert-audio","ogg-to-mp3"],
     keywords: ["compress", "audio", "reduce", "size", "mp3", "optimize", "m4a"],
-    synonyms: [],
     intentPatterns: ["make audio smaller","reduce audio size","compress audio","shrink audio file"],
     href: "/compress-audio",
     icon: Music,
@@ -687,7 +687,8 @@ export const TOOLS: ToolDefinition[] = [
     status: "active",
     featured: false,
     popular: true,
-  },
+      aliases: ["compress audio", "audio compress", "compressing audio", "audio compresser", "compress mp3"]
+},
   {
     id: "convert-audio",
     title: "Convert Audio",
@@ -695,7 +696,6 @@ export const TOOLS: ToolDefinition[] = [
     category: "Audio",
     relatedToolIds: ["mp3-to-wav","wav-to-mp3","extract-audio","ogg-to-mp3"],
     keywords: ["convert", "audio", "mp3", "wav", "flac", "aac", "ogg"],
-    synonyms: [],
     intentPatterns: [],
     href: "/convert-audio",
     icon: Music,
@@ -703,7 +703,8 @@ export const TOOLS: ToolDefinition[] = [
     status: "active",
     featured: true,
     popular: true,
-  },
+      aliases: ["convert audio", "audio convert", "convert mp3"]
+},
   {
     id: "trim-audio",
     title: "Trim Audio",
@@ -711,7 +712,6 @@ export const TOOLS: ToolDefinition[] = [
     category: "Audio",
     relatedToolIds: ["mp3-to-wav","compress-audio","flac-to-mp3","merge-audio"],
     keywords: ["cut", "audio", "trim", "shorten", "ringtone"],
-    synonyms: [],
     intentPatterns: ["cut audio","shorten audio","trim song","remove part of audio"],
     href: "/trim-audio",
     icon: Scissors,
@@ -719,14 +719,14 @@ export const TOOLS: ToolDefinition[] = [
     status: "active",
     featured: true,
     popular: true,
-  },
+      aliases: ["trim audio", "audio trim", "triming audio", "audio trimer", "trim mp3"]
+},
   {
     id: "merge-audio",
     title: "Merge Audio",
     description: "Combine multiple audio files into one.",
     category: "Audio",
     keywords: ["merge", "audio", "combine", "join"],
-    synonyms: [],
     intentPatterns: ["combine audio files","join songs","merge audio","put audio files together"],
     href: "/merge-audio",
     icon: Layers,
@@ -735,14 +735,14 @@ export const TOOLS: ToolDefinition[] = [
     featured: false,
     popular: false,
     relatedToolIds: ["trim-audio", "compress-audio", "convert-audio", "extract-audio"],
-  },
+      aliases: ["merge audio", "audio merge", "merging audio", "audio merger", "merge mp3"]
+},
   {
     id: "extract-audio",
     title: "Extract Audio",
     description: "Extract audio tracks from video files.",
     category: "Audio",
     keywords: ["extract", "audio", "video to audio", "mp4 to mp3"],
-    synonyms: [],
     intentPatterns: ["extract audio from video","remove audio from video","get sound from video","take audio out of video","get audio from this video"],
     href: "/extract-audio",
     icon: Music,
@@ -751,7 +751,8 @@ export const TOOLS: ToolDefinition[] = [
     featured: false,
     popular: false,
     relatedToolIds: ["merge-audio", "trim-audio", "convert-audio"],
-  },
+      aliases: ["extract audio", "audio extract", "extract mp3"]
+},
   // Sub-tools for Audio Conversions
   {
     id: "mp3-to-wav",
@@ -760,7 +761,6 @@ export const TOOLS: ToolDefinition[] = [
     category: "Audio",
     relatedToolIds: ["ogg-to-mp3","flac-to-mp3","wav-to-mp3","compress-audio"],
     keywords: ["mp3 to wav", "convert", "audio"],
-    synonyms: ["mp3 to wav converter"],
     intentPatterns: ["convert mp3 to wav","change mp3 into wav","make wav from mp3","turn mp3 into wav"],
     href: "/mp3-to-wav",
     icon: Music,
@@ -769,7 +769,8 @@ export const TOOLS: ToolDefinition[] = [
     featured: false,
     popular: true,
     isSubTool: true,
-  },
+      aliases: ["mp3 to wav", "convert mp3 to wav", "mp3 2 wav", "mp3 wav", "mp3 to wav converter"]
+},
   {
     id: "wav-to-mp3",
     title: "WAV to MP3",
@@ -777,7 +778,6 @@ export const TOOLS: ToolDefinition[] = [
     category: "Audio",
     relatedToolIds: ["ogg-to-mp3","merge-audio","mp3-to-wav","trim-audio"],
     keywords: ["wav to mp3", "convert", "audio"],
-    synonyms: ["wav to mp3 converter"],
     intentPatterns: ["convert wav to mp3","change wav into mp3","make mp3 from wav","turn wav into mp3"],
     href: "/wav-to-mp3",
     icon: Music,
@@ -786,7 +786,8 @@ export const TOOLS: ToolDefinition[] = [
     featured: false,
     popular: true,
     isSubTool: true,
-  },
+      aliases: ["wav to mp3", "convert wav to mp3", "wav 2 mp3", "wav mp3", "wav to mp3 converter"]
+},
   {
     id: "flac-to-mp3",
     title: "FLAC to MP3",
@@ -794,7 +795,6 @@ export const TOOLS: ToolDefinition[] = [
     category: "Audio",
     relatedToolIds: ["wav-to-mp3","merge-audio","trim-audio","extract-audio"],
     keywords: ["flac to mp3", "convert", "audio"],
-    synonyms: ["flac to mp3 converter"],
     intentPatterns: ["convert flac to mp3","change flac into mp3","make mp3 from flac","turn flac into mp3"],
     href: "/flac-to-mp3",
     icon: Music,
@@ -803,7 +803,8 @@ export const TOOLS: ToolDefinition[] = [
     featured: false,
     popular: true,
     isSubTool: true,
-  },
+      aliases: ["flac to mp3", "convert flac to mp3", "flac 2 mp3", "flac mp3", "flac to mp3 converter"]
+},
   {
     id: "ogg-to-mp3",
     title: "OGG to MP3",
@@ -811,7 +812,6 @@ export const TOOLS: ToolDefinition[] = [
     category: "Audio",
     relatedToolIds: ["merge-audio","extract-audio","wav-to-mp3","flac-to-mp3"],
     keywords: ["ogg to mp3", "convert", "audio"],
-    synonyms: ["ogg to mp3 converter"],
     intentPatterns: ["convert ogg to mp3","change ogg into mp3","make mp3 from ogg","turn ogg into mp3"],
     href: "/ogg-to-mp3",
     icon: Music,
@@ -820,7 +820,8 @@ export const TOOLS: ToolDefinition[] = [
     featured: false,
     popular: true,
     isSubTool: true,
-  },
+      aliases: ["ogg to mp3", "convert ogg to mp3", "ogg 2 mp3", "ogg mp3", "ogg to mp3 converter"]
+},
 
   // AI TOOLS
   {
@@ -829,7 +830,6 @@ export const TOOLS: ToolDefinition[] = [
     description: "Remove background from images instantly with AI.",
     category: "AI",
     keywords: ["background", "remove", "ai", "transparent", "png"],
-    synonyms: [],
     intentPatterns: [],
     href: "/remove-background",
     icon: FileDown,
@@ -838,7 +838,8 @@ export const TOOLS: ToolDefinition[] = [
     featured: true,
     popular: true,
     relatedToolIds: ["compress-image", "resize-image"],
-  },
+      aliases: ["background remover", "remover background", "backgrounding remover", "remover backgrounder"]
+},
   {
     id: "image-upscaler",
     title: "Image Upscaler",
@@ -846,7 +847,6 @@ export const TOOLS: ToolDefinition[] = [
     category: "AI",
     relatedToolIds: ["ai-image-enhancer"],
     keywords: ["upscale", "image", "ai", "enlarge", "quality"],
-    synonyms: [],
     intentPatterns: ["make image bigger","enlarge image","increase image size","upscale image","make photo bigger","increase photo resolution","improve image resolution","make low resolution image bigger","enlarge this picture","increase image dimensions","upscale","image upscale","increase image quality","improve image quality","enhance resolution","increase resolution","low resolution image","blurry image"],
     href: "/image-upscaler",
     icon: Image,
@@ -854,7 +854,8 @@ export const TOOLS: ToolDefinition[] = [
     status: "active",
     featured: false,
     popular: true,
-  },
+      aliases: ["image upscaler", "upscaler image", "imaging upscaler", "upscaler imager"]
+},
 
   {
     id: "ai-image-enhancer",
@@ -863,7 +864,6 @@ export const TOOLS: ToolDefinition[] = [
     category: "AI",
     relatedToolIds: ["image-upscaler"],
     keywords: ["enhance", "image", "ai", "color", "details"],
-    synonyms: [],
     intentPatterns: [],
     href: "/ai-image-enhancer",
     icon: Sparkles,
@@ -871,7 +871,8 @@ export const TOOLS: ToolDefinition[] = [
     status: "active",
     featured: false,
     popular: false,
-  },
+      aliases: []
+},
 
   // UTILITIES
   {
@@ -881,7 +882,6 @@ export const TOOLS: ToolDefinition[] = [
     category: "Utilities",
     relatedToolIds: ["code-formatter", "color-picker", "qr-generator"],
     keywords: ["notepad", "text editor", "online editor", "notes", "write", "txt", "free notepad"],
-    synonyms: [],
     intentPatterns: [],
     href: "/online-notepad",
     icon: FileText,
@@ -889,7 +889,8 @@ export const TOOLS: ToolDefinition[] = [
     status: "active",
     featured: true,
     popular: true,
-  },
+      aliases: ["online notepad", "notepad online", "onlining notepad", "notepad onliner"]
+},
   {
     id: "qr-generator",
     title: "QR Code Generator",
@@ -897,7 +898,6 @@ export const TOOLS: ToolDefinition[] = [
     category: "Utilities",
     relatedToolIds: ["json-formatter","barcode-generator","color-picker"],
     keywords: ["qr", "code", "generator", "create", "link"],
-    synonyms: [],
     intentPatterns: ["create qr code","make qr code","generate qr","turn link into qr","qr for a website","make a qr for this link"],
     href: "/qr-generator",
     icon: QrCode,
@@ -905,7 +905,8 @@ export const TOOLS: ToolDefinition[] = [
     status: "active",
     featured: true,
     popular: true,
-  },
+      aliases: []
+},
 
   {
     id: "color-picker",
@@ -914,7 +915,6 @@ export const TOOLS: ToolDefinition[] = [
     category: "Utilities",
     relatedToolIds: ["barcode-generator","qr-generator","code-formatter"],
     keywords: ["color", "picker", "palette", "hex", "rgb"],
-    synonyms: [],
     intentPatterns: ["find color from image","get hex color","pick color","extract colors","identify color from photo","find the color from this image"],
     href: "/color-picker",
     icon: Palette,
@@ -922,7 +922,8 @@ export const TOOLS: ToolDefinition[] = [
     status: "active",
     featured: false,
     popular: true,
-  },
+      aliases: ["color picker", "picker color", "coloring picker", "picker colorer"]
+},
   {
     id: "code-formatter",
     title: "Code Formatter",
@@ -930,7 +931,6 @@ export const TOOLS: ToolDefinition[] = [
     category: "Utilities",
     relatedToolIds: ["barcode-generator","qr-generator","color-picker"],
     keywords: ["code", "format", "beautify", "minify", "validate", "html", "xml", "css", "javascript", "json", "python", "php"],
-    synonyms: [],
     intentPatterns: [],
     href: "/code-formatter",
     icon: Code,
@@ -938,7 +938,8 @@ export const TOOLS: ToolDefinition[] = [
     status: "active",
     featured: false,
     popular: false,
-  },
+      aliases: ["code formatter", "formatter code", "coding formatter", "formatter coder"]
+},
   {
     id: "barcode-generator",
     title: "Barcode Generator",
@@ -946,7 +947,6 @@ export const TOOLS: ToolDefinition[] = [
     category: "Utilities",
     relatedToolIds: ["qr-generator","code-formatter","color-picker"],
     keywords: ["barcode", "generate", "code128", "ean", "upc", "create", "png", "svg", "pdf"],
-    synonyms: [],
     intentPatterns: ["create barcode","generate barcode","make a barcode","product barcode"],
     href: "/barcode-generator",
     icon: Barcode,
@@ -954,7 +954,8 @@ export const TOOLS: ToolDefinition[] = [
     status: "active",
     featured: false,
     popular: false,
-  },
+      aliases: ["barcode generator", "generator barcode", "barcoding generator", "generator barcoder"]
+},
   // Sub-tools for Code Formatter
   {
     id: "html-formatter",
@@ -962,7 +963,6 @@ export const TOOLS: ToolDefinition[] = [
     description: "Format and beautify your HTML code instantly.",
     category: "Utilities",
     keywords: ["html formatter", "beautify html", "format html"],
-    synonyms: [],
     intentPatterns: ["format html","beautify html","clean html code","format webpage code"],
     href: "/html-formatter",
     icon: Code,
@@ -972,14 +972,14 @@ export const TOOLS: ToolDefinition[] = [
     popular: true,
     isSubTool: true,
     relatedToolIds: ["code-formatter", "css-formatter", "javascript-formatter", "json-formatter", "xml-formatter", "python-formatter", "php-formatter"],
-  },
+      aliases: ["html formatter", "formatter html", "htmling formatter", "formatter htmler"]
+},
   {
     id: "css-formatter",
     title: "CSS Formatter",
     description: "Format and beautify your CSS code instantly.",
     category: "Utilities",
     keywords: ["css formatter", "beautify css", "format css"],
-    synonyms: [],
     intentPatterns: ["format css","beautify css","clean css"],
     href: "/css-formatter",
     icon: Code,
@@ -989,14 +989,14 @@ export const TOOLS: ToolDefinition[] = [
     popular: true,
     isSubTool: true,
     relatedToolIds: ["code-formatter", "html-formatter", "javascript-formatter", "json-formatter", "xml-formatter", "python-formatter", "php-formatter"],
-  },
+      aliases: ["css formatter", "formatter css", "cssing formatter", "formatter csser"]
+},
   {
     id: "javascript-formatter",
     title: "JavaScript Formatter",
     description: "Format and beautify your JavaScript code instantly.",
     category: "Utilities",
     keywords: ["javascript formatter", "js formatter", "beautify js", "format js"],
-    synonyms: [],
     intentPatterns: ["format javascript","beautify javascript","clean js","format js code","format my javascript"],
     href: "/javascript-formatter",
     icon: Code,
@@ -1006,14 +1006,14 @@ export const TOOLS: ToolDefinition[] = [
     popular: true,
     isSubTool: true,
     relatedToolIds: ["code-formatter", "html-formatter", "css-formatter", "json-formatter", "xml-formatter", "python-formatter", "php-formatter"],
-  },
+      aliases: ["javascript formatter", "js formatter", "js format", "javascript format", "format js", "format javascript", "js beautifier", "javascript beautifier", "code formatter", "format code"]
+},
   {
     id: "json-formatter",
     title: "JSON Formatter",
     description: "Format and beautify your JSON data instantly.",
     category: "Utilities",
     keywords: ["json formatter", "beautify json", "format json"],
-    synonyms: [],
     intentPatterns: ["format json","beautify json","clean json","pretty print json","validate json","minify json","clean up this json"],
     href: "/json-formatter",
     icon: Code,
@@ -1023,14 +1023,14 @@ export const TOOLS: ToolDefinition[] = [
     popular: true,
     isSubTool: true,
     relatedToolIds: ["code-formatter", "html-formatter", "css-formatter", "javascript-formatter", "xml-formatter", "python-formatter", "php-formatter"],
-  },
+      aliases: ["json formatter", "formatter json", "jsoning formatter", "formatter jsoner"]
+},
   {
     id: "xml-formatter",
     title: "XML Formatter",
     description: "Format and beautify your XML data instantly.",
     category: "Utilities",
     keywords: ["xml formatter", "beautify xml", "format xml"],
-    synonyms: [],
     intentPatterns: ["format xml","beautify xml","clean xml"],
     href: "/xml-formatter",
     icon: Code,
@@ -1040,14 +1040,14 @@ export const TOOLS: ToolDefinition[] = [
     popular: false,
     isSubTool: true,
     relatedToolIds: ["code-formatter", "html-formatter", "css-formatter", "javascript-formatter", "json-formatter", "python-formatter", "php-formatter"],
-  },
+      aliases: ["xml formatter", "formatter xml", "xmling formatter", "formatter xmler"]
+},
   {
     id: "python-formatter",
     title: "Python Formatter",
     description: "Format and beautify your Python code instantly.",
     category: "Utilities",
     keywords: ["python formatter", "beautify python", "format python"],
-    synonyms: [],
     intentPatterns: ["format python","beautify python","clean python code"],
     href: "/python-formatter",
     icon: Code,
@@ -1057,14 +1057,14 @@ export const TOOLS: ToolDefinition[] = [
     popular: true,
     isSubTool: true,
     relatedToolIds: ["code-formatter", "html-formatter", "css-formatter", "javascript-formatter", "json-formatter", "xml-formatter", "php-formatter"],
-  },
+      aliases: ["python formatter", "formatter python", "pythoning formatter", "formatter pythoner"]
+},
   {
     id: "php-formatter",
     title: "PHP Formatter",
     description: "Format and beautify your PHP code instantly.",
     category: "Utilities",
     keywords: ["php formatter", "beautify php", "format php"],
-    synonyms: [],
     intentPatterns: ["format php","beautify php","clean php code"],
     href: "/php-formatter",
     icon: Code,
@@ -1074,5 +1074,6 @@ export const TOOLS: ToolDefinition[] = [
     popular: false,
     isSubTool: true,
     relatedToolIds: ["code-formatter", "html-formatter", "css-formatter", "javascript-formatter", "json-formatter", "xml-formatter", "python-formatter"],
-  }
+      aliases: ["php formatter", "formatter php", "phping formatter", "formatter phper"]
+}
 ];

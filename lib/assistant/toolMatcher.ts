@@ -34,6 +34,14 @@ const ABBREVIATIONS: Record<string, string> = {
   "documents": "document",
   "file": "document",
   "files": "document",
+  "rm": "remove",
+  "del": "delete",
+  "conv": "convert",
+  "fmt": "format",
+  "js": "javascript",
+  "ts": "typescript",
+  "py": "python",
+  "mp4": "video",
   "combine": "merge",
   "combined": "merge",
   "combining": "merge",
@@ -44,11 +52,15 @@ const ABBREVIATIONS: Record<string, string> = {
   "merging": "merge"
 };
 
-const KNOWN_VOCABULARY = [
-  "image", "pdf", "video", "audio", "word", "excel", "powerpoint", "document", "file",
-  "jpg", "png", "mp4", "gif", "webp", "avif",
-  "convert", "compress", "merge", "split", "resize", "crop", "rotate", "remove", "upscale", "enhance",
-  "background", "watermark", "to", "into"
+const ACTION_WORDS = [
+  "compress", "resize", "crop", "rotate", "convert", "merge", "combine", 
+  "split", "remove", "extract", "format", "beautify", "optimize", "enhance", 
+  "upscale", "trim", "cut", "generate", "create", "unlock", "protect", "translate"
+];
+
+const FILE_TYPES = [
+  "image", "video", "audio", "document", "pdf", "jpg", "png", "webp", "gif", "mp4", "mp3",
+  "wav", "flac", "word", "excel", "powerpoint", "javascript", "json", "html", "css", "xml", "php", "python"
 ];
 
 function levenshteinDistance(a: string, b: string): number {
@@ -78,216 +90,161 @@ function levenshteinDistance(a: string, b: string): number {
   return matrix[b.length][a.length];
 }
 
-function fuzzyCorrect(token: string): string {
-  if (token.length <= 2) return token;
-  for (const word of KNOWN_VOCABULARY) {
-    if (token === word) return word;
-    if (Math.abs(token.length - word.length) <= 2) {
-      const dist = levenshteinDistance(token, word);
-      if (token.length > 5 && dist <= 2) return word;
-      if (token.length <= 5 && dist <= 1) return word;
-    }
-  }
-  return token;
+function normalizedEditDistance(a: string, b: string): number {
+  const dist = levenshteinDistance(a, b);
+  const maxLen = Math.max(a.length, b.length);
+  if (maxLen === 0) return 1;
+  return 1 - dist / maxLen;
 }
 
-function normalize(text: string): string {
-  let cleaned = text.toLowerCase()
-    .trim()
-    .replace(/[^\w\s\->]/g, " ")
-    .replace(/\s+/g, " ");
+function fuzzyMatchWord(token: string, dictionary: string[]): string {
+  if (token.length <= 2) return token;
+  let bestMatch = token;
+  let highestScore = 0;
 
-  // Handle shorthand conversions like "jpg->png", "jpg2png"
-  cleaned = cleaned.replace(/([a-z]+)\s*(?:->|2)\s*([a-z]+)/g, "$1 to $2");
+  for (const word of dictionary) {
+    if (token === word) return word;
+    const score = normalizedEditDistance(token, word);
+    if (score > highestScore && score >= 0.75) {
+      highestScore = score;
+      bestMatch = word;
+    }
+  }
+  return bestMatch;
+}
 
-  // Normalize multi-word actions
-  cleaned = cleaned.replace(/\b(put|join|combine)\s+(.*?)\s+(together|into one)\b/g, "merge $2");
-  cleaned = cleaned.replace(/\b(put together|join together|combine together|combine into one)\b/g, "merge");
-  
-  // Generic pattern for "make one pdf from multiple pdfs" -> "merge pdf"
-  cleaned = cleaned.replace(/\b(?:make|create|build)\s+one\s+([a-z]+)\s+from\s+(?:multiple|several|many)\s+[a-z]+/g, "merge $1");
+function normalizeInput(text: string): string {
+  // Add spaces for squished common words like "jsformatter" -> "js formatter", "pdfmerge" -> "pdf merge"
+  let spacedText = text
+    .replace(/(js|javascript|json|html|css|xml|php|python|pdf|image|video|audio)(formatter|merge|split|compress|convert|resize|crop)/g, "$1 $2")
+    .replace(/(merge|split|compress|convert|resize|crop)(pdf|image|video|audio|js|javascript|json)/g, "$1 $2");
+    
+  // Lowercase and remove punctuation except hyphens/underscores/spaces
+  let cleaned = spacedText.toLowerCase()
+    .replace(/[^\w\s\-_]/g, " ")
+    .replace(/[\-_]/g, " ") // treat hyphens/underscores as space
+    .replace(/\s+/g, " ")
+    .trim();
 
   let words = cleaned.split(" ");
   
   // Spellcheck and expand abbreviations
   words = words.map(w => {
-    let corrected = fuzzyCorrect(w);
-    return ABBREVIATIONS[corrected] || corrected;
+    let mapped = ABBREVIATIONS[w] || w;
+    // Apply fuzzy correction to action words or file types if no direct match
+    if (mapped === w) {
+      mapped = fuzzyMatchWord(w, [...ACTION_WORDS, ...FILE_TYPES, "background", "watermark", "qr", "barcode"]);
+    }
+    return ABBREVIATIONS[mapped] || mapped;
   });
 
   cleaned = words.join(" ");
-
   // Remove common filler words
-  cleaned = cleaned.replace(/\b(my|a|an|the|this|these|i|want|can|you|how|do|for|it|with)\b/g, " ").replace(/\s+/g, " ").trim();
-  return cleaned;
-}
-
-interface ParsedIntent {
-  action?: string;
-  source?: string;
-  target?: string;
-  subject?: string;
-}
-
-function parseIntent(query: string): ParsedIntent {
-  const intent: ParsedIntent = {};
-  const tokens = query.split(" ");
+  cleaned = cleaned.replace(/\b(my|a|an|the|this|these|i|want|can|you|how|do|for|it|with|need|to|into|from)\b/g, " ").replace(/\s+/g, " ").trim();
   
-  // 1. Detect Conversions
-  const toIndex = tokens.indexOf("to") !== -1 ? tokens.indexOf("to") : tokens.indexOf("into");
-  if (toIndex !== -1 && toIndex < tokens.length - 1) {
-    intent.action = "convert";
-    intent.target = tokens[toIndex + 1];
-    if (toIndex > 0) {
-      const potentialSource = tokens[toIndex - 1];
-      if (!["convert", "change", "turn", "make"].includes(potentialSource)) {
-        intent.source = potentialSource;
-      }
-    }
-  } else if (tokens.includes("convert") || tokens.includes("change") || tokens.includes("turn") || tokens.includes("make") || tokens.includes("need")) {
-    intent.action = "convert";
-    const formats = tokens.filter(t => ["jpg", "png", "pdf", "image", "video", "audio", "word", "excel", "powerpoint", "document", "webp", "gif", "mp4"].includes(t));
-    if (formats.length >= 2) {
-      intent.source = formats[0];
-      intent.target = formats[1];
-    } else if (formats.length === 1) {
-      intent.target = formats[0]; // "make png", target is usually what they want
-    }
-  }
-
-  // 2. Detect Actions
-  const actionKeywords = ["compress", "resize", "crop", "rotate", "merge", "split", "remove", "upscale", "enhance"];
-  for (const action of actionKeywords) {
-    if (tokens.includes(action) && !intent.action) {
-      intent.action = action;
-    }
-  }
-
-  // 3. Detect Source/Format if not conversion
-  if (!intent.action || intent.action !== "convert") {
-    const formats = tokens.filter(t => ["jpg", "png", "pdf", "image", "video", "audio", "word", "excel", "powerpoint", "document", "file"].includes(t));
-    if (formats.length > 0) {
-      intent.source = formats[0];
-    }
-  }
-
-  // 4. Detect Subject
-  if (tokens.includes("background") || tokens.includes("bg")) intent.subject = "background";
-  if (tokens.includes("watermark")) intent.subject = "watermark";
-
-  return intent;
+  return cleaned;
 }
 
 export function matchTool(query: string): MatchResult {
   const originalQuery = query.toLowerCase().trim();
-  const normalizedQuery = normalize(query);
+  const normalizedQuery = normalizeInput(query);
   
   if (!normalizedQuery) {
     return { tools: [], score: 0 };
   }
 
-  const intent = parseIntent(normalizedQuery);
   const queryTokens = normalizedQuery.split(" ");
+  
+  // Identify actions and filetypes in the query
+  const queryActions = queryTokens.filter(t => ACTION_WORDS.includes(t));
+  const queryFileTypes = queryTokens.filter(t => FILE_TYPES.includes(t) || t === "background" || t === "watermark" || t === "qr" || t === "barcode");
 
   const scoredTools = TOOLS.map(tool => {
     let score = 0;
-    const toolId = tool.id.toLowerCase();
-    const toolTitle = normalize(tool.title);
-    const toolCategory = tool.category.toLowerCase();
+    const toolTitle = normalizeInput(tool.title);
+    const aliases = (tool.aliases || []).map(a => normalizeInput(a));
+    const keywords = (tool.keywords || []).map(k => normalizeInput(k));
+    const intentPatterns = (tool.intentPatterns || []).map(i => normalizeInput(i));
     
-    const intentPatterns = (tool.intentPatterns || []).map(i => normalize(i));
-
-    // 1. Exact Title Match
-    if (toolTitle === normalizedQuery) {
-      score = Math.max(score, 100);
-    } else if (toolTitle.includes(normalizedQuery) && normalizedQuery.length > 5) {
-      score = Math.max(score, 85);
-    }
-
-    // 2. Intent Parsing Logic
-    if (intent.action) {
-      if (intent.action === "convert" && intent.source && intent.target) {
-        const exactConversionId = `${intent.source}-to-${intent.target}`;
-        const imageFormats = ["png", "jpg", "jpeg", "webp", "gif", "avif"];
-        
-        if (toolId === exactConversionId) {
-          score = Math.max(score, 98);
-        } else if (toolId === `${intent.source}-to-image` && imageFormats.includes(intent.target)) {
-          score = Math.max(score, 90); // e.g. pdf to png -> pdf to image
-        } else if (toolId === `image-to-${intent.target}` && ["image"].includes(intent.source)) {
-          score = Math.max(score, 90); // e.g. image to png -> image to pdf (if target was pdf), or if it matches directly
-        } else if (toolId === `${intent.source}-converter` || toolId === `convert-${intent.source}`) {
-          score = Math.max(score, 85); // fallback to general converter
-        }
-      } else if (intent.action === "convert" && intent.target && !intent.source) {
-        if (toolId.endsWith(`-to-${intent.target}`)) {
-          score = Math.max(score, 85); // Any tool converting to the target
-        }
-      } else if (intent.action && intent.source) {
-        const specificActionId = `${intent.action}-${intent.source}`;
-        const mappedSource = ["document", "file"].includes(intent.source) ? "pdf" : intent.source;
-        const mappedActionId = `${intent.action}-${mappedSource}`;
-
-        if (toolId === specificActionId) {
-          score = Math.max(score, 98);
-        } else if (toolId === mappedActionId) {
-          score = Math.max(score, 96); // e.g. merge-document -> merge-pdf
-        } else if (toolId.includes(intent.action) && (toolCategory === intent.source || toolCategory === mappedSource)) {
+    // Combine all search targets
+    const exactTargets = [toolTitle, ...aliases];
+    
+    // 1. Exact Match
+    if (exactTargets.includes(normalizedQuery)) {
+      score = Math.max(score, toolTitle === normalizedQuery ? 100 : 95);
+    } else {
+      // Check substring exact matches
+      for (const target of exactTargets) {
+        if (target && normalizedQuery.includes(target) && target.length > 5) {
           score = Math.max(score, 90);
+        } else if (target && target.includes(normalizedQuery) && normalizedQuery.length > 4) {
+          score = Math.max(score, 88);
         }
-      } else if (intent.action && intent.subject) {
-         const subjectId = `${intent.action}-${intent.subject}`;
-         if (toolId === subjectId) {
-           score = Math.max(score, 98);
-         }
       }
     }
 
-    // 3. Exact Intent Pattern Match (Fallbacks)
-    const exactIntentMatch = intentPatterns.some(phrase => normalizedQuery === phrase || normalizedQuery.includes(phrase));
-    if (exactIntentMatch) {
-      score = Math.max(score, 95);
+    // 2. Action + File Type Intent Match
+    if (queryActions.length > 0 && queryFileTypes.length > 0) {
+      const toolTokens = toolTitle.split(" ");
+      const toolActions = toolTokens.filter(t => ACTION_WORDS.includes(t));
+      const toolFileTypes = toolTokens.filter(t => FILE_TYPES.includes(t) || t === "background" || t === "watermark" || t === "qr" || t === "barcode");
+      
+      const hasActionMatch = queryActions.some(qa => toolActions.includes(qa) || toolTitle.includes(qa) || aliases.some(a => a.includes(qa)));
+      const hasFileTypeMatch = queryFileTypes.some(qf => toolFileTypes.includes(qf) || toolTitle.includes(qf) || aliases.some(a => a.includes(qf)));
+      
+      if (hasActionMatch && hasFileTypeMatch) {
+        score = Math.max(score, 85);
+      }
     }
 
-    // 4. Keyword & Token Matching
+    // 3. Keyword / Token Match
     let matchedKeywords = 0;
-    let categoryMatch = false;
-
-    queryTokens.forEach(token => {
-      if (token.length <= 2) return;
-      if (toolTitle.includes(token)) {
-        score += 20; 
-        matchedKeywords++;
-      } else if ((tool.keywords || []).map(k=>normalize(k)).some(k => k.includes(token))) {
-        score += 15; 
-        matchedKeywords++;
-      } else if (toolCategory === token) {
-        categoryMatch = true; 
-        score += 20;
+    const allToolTokens = new Set([...toolTitle.split(" "), ...aliases.flatMap(a => a.split(" ")), ...keywords.flatMap(k => k.split(" "))]);
+    
+    for (const token of queryTokens) {
+      if (token.length <= 2) continue;
+      
+      let tokenMatched = false;
+      for (const toolToken of allToolTokens) {
+        if (toolToken === token) {
+          tokenMatched = true;
+          break;
+        }
+        // Fuzzy token match
+        if (toolToken.length > 3 && normalizedEditDistance(token, toolToken) >= 0.8) {
+          tokenMatched = true;
+          break;
+        }
       }
-    });
-
-    if (categoryMatch && matchedKeywords > 0 && score < 70) {
-      score = 70; 
+      
+      if (tokenMatched) matchedKeywords++;
     }
 
-    // Conflict Resolution adjustments for common vague queries
-    if (toolId === "compress-image" || toolId === "compress-pdf" || toolId === "compress-video") {
-      if (originalQuery.match(/\b(mb|kb|file size|size|heavy|reduce)\b/)) {
-        score += 25;
+    if (matchedKeywords > 0) {
+      const tokenMatchRatio = matchedKeywords / queryTokens.filter(t => t.length > 2).length || 1;
+      if (tokenMatchRatio === 1 && matchedKeywords >= 2) {
+        score = Math.max(score, 85);
+      } else if (matchedKeywords >= 2) {
+        score = Math.max(score, 75);
+      } else if (matchedKeywords === 1) {
+        score = Math.max(score, 45); // Single weak keyword
       }
+    }
+
+    // 4. Intent Patterns
+    if (intentPatterns.some(p => p.includes(normalizedQuery) || normalizedQuery.includes(p))) {
+      score = Math.max(score, 80);
     }
     
-    if (toolId === "resize-image") {
-      if (originalQuery.match(/\b(width|height|pixels|px|dimensions|resolution|wide)\b/)) {
-        score += 25; 
-      }
+    // Conflict resolution logic from old implementation
+    if (["compress-image", "compress-pdf", "compress-video"].includes(tool.id)) {
+      if (originalQuery.match(/\b(mb|kb|file size|size|heavy|reduce|smaller)\b/)) score += 15;
     }
-
-    if (toolId === "image-upscaler") {
-      if (originalQuery.match(/\b(bigger|upscale|enlarge|enhance|clearer)\b/)) {
-        score += 25;
-      }
+    if (tool.id === "resize-image") {
+      if (originalQuery.match(/\b(width|height|pixels|px|dimensions|resolution|wide)\b/)) score += 15;
+    }
+    if (tool.id === "image-upscaler") {
+      if (originalQuery.match(/\b(bigger|upscale|enlarge|enhance|clearer)\b/)) score += 15;
     }
 
     score = Math.min(score, 100);
@@ -297,9 +254,13 @@ export function matchTool(query: string): MatchResult {
   scoredTools.sort((a, b) => b.score - a.score);
   
   const topScore = scoredTools[0]?.score || 0;
-  // Dynamic threshold: If we have an excellent match, only return excellent matches.
-  const threshold = topScore >= 90 ? topScore - 5 : topScore - 15;
-  const topTools = scoredTools.filter(t => t.score >= threshold && t.score >= 40).map(t => t.tool);
+  // If top score is high, enforce a strict threshold to drop irrelevants
+  const threshold = topScore >= 85 ? topScore - 10 : topScore - 15;
+  
+  const topTools = scoredTools
+    .filter(t => t.score >= threshold && t.score >= 40)
+    .map(t => t.tool);
 
+  // Fallback to old tools length logic
   return { tools: topTools.slice(0, 4), score: topScore };
 }

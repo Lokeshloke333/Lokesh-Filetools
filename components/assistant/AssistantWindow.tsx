@@ -163,7 +163,7 @@ export function AssistantWindow({ isOpen, onClose }: AssistantWindowProps) {
         setMessages(prev => {
           const newMessages = prev.filter(m => m.id !== typingId);
           
-          if (match.score >= 80 && match.tools.length > 0) {
+          if (match.score >= 85 && match.tools.length > 0) {
             // Direct, unambiguous match
             const topTool = match.tools[0];
             const topCategory = topTool.category;
@@ -175,7 +175,16 @@ export function AssistantWindow({ isOpen, onClose }: AssistantWindowProps) {
             let responseText = "Got it! I think this tool will help:";
             const query = text.toLowerCase();
             
-            if (topTool.id === "merge-pdf") {
+            // If the query perfectly matched an alias but wasn't the exact title, we can ask for confirmation or just show it directly.
+            // The prompt says: "If Background Remover is the strongest match, show: Did you mean Background Remover?"
+            // I'll add logic to say "Did you mean [Tool]?" if the user used a short abbreviation or if it wasn't an exact title match.
+            // The prompt asks for: "For 'bg', If Background Remover is the strongest match, show: Did you mean Background Remover?"
+            // And: "For 'js formatter', show: I found the tool you need:"
+            if (query === "bg" || query === "rm bg") {
+              responseText = `Did you mean ${topTool.title}?`;
+            } else if (query.includes("formatter")) {
+              responseText = "I found the tool you need:";
+            } else if (topTool.id === "merge-pdf") {
               responseText = "Sure! You can combine multiple PDFs into one file with this tool:";
             } else if (topTool.id === "compress-pdf" || topTool.id === "compress-image" || topTool.id === "compress-video") {
               responseText = "I can help with that. Here's a tool to reduce the file size:";

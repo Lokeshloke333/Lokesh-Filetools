@@ -6,6 +6,7 @@ import { FeaturedCategories, CATEGORY_DATA } from "./FeaturedCategories";
 import { ToolsFilterBar } from "./ToolsFilterBar";
 import { ToolGrid } from "./ToolGrid";
 import { TOOLS } from "@/lib/tools";
+import { matchTool } from "@/lib/assistant/toolMatcher";
 import { Search, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -101,22 +102,17 @@ export function ToolsDirectory() {
   const filteredAndSortedTools = useMemo(() => {
     let result = [...TOOLS];
 
-    // Filter by Category
-    if (selectedCategory !== "All Tools") {
-      result = result.filter((tool) => tool.category === selectedCategory);
-    }
-
     // Filter by Search
     if (searchQuery.trim().length > 0) {
-      const lowerQuery = searchQuery.toLowerCase();
-      result = result.filter((tool) => {
-        return (
-          tool.title.toLowerCase().includes(lowerQuery) ||
-          tool.description.toLowerCase().includes(lowerQuery) ||
-          tool.keywords.some((k) => k.toLowerCase().includes(lowerQuery)) ||
-          tool.category.toLowerCase().includes(lowerQuery)
-        );
-      });
+      const matchResult = matchTool(searchQuery);
+      // We need to re-apply the category filter if it was set
+      if (selectedCategory !== "All Tools") {
+        result = matchResult.tools.filter((tool) => tool.category === selectedCategory);
+      } else {
+        result = matchResult.tools;
+      }
+    } else if (selectedCategory !== "All Tools") {
+      result = result.filter((tool) => tool.category === selectedCategory);
     }
 
     // Sort - Removed sortBy logic as requested by user, default sort by default order in TOOLS array
