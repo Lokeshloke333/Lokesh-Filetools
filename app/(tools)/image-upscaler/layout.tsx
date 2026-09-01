@@ -4,7 +4,7 @@ import { getBreadcrumbSchema, getSoftwareAppSchema } from "@/lib/seo/schema";
 
 export const metadata: Metadata = {
   title: "AI Image Upscaler - Upscale Images 2x & 4x Free",
-  description: "Enlarge and enhance your images up to 4x resolution using our browser-based AI upscaler. 100% free, private, and secure.",
+  description: "Enlarge and enhance your images up to 4x resolution using our browser-based AI upscaler. 100% free, private, and secure securely on Fileinator.",
   keywords: [
     "ai image upscaler",
     "upscale image",
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "AI Image Upscaler — Fileinator",
-    description: "Enlarge and enhance your images up to 4x resolution using our browser-based AI upscaler.",
+    description: "Enlarge and enhance your images up to 4x resolution using our browser-based AI upscaler securely on Fileinator.",
     url: "/image-upscaler",
     siteName: "Fileinator",
     type: "website",
@@ -35,7 +35,7 @@ export default function AIImageUpscalerLayout({ children }: { children: React.Re
 
   const softwareApp = getSoftwareAppSchema({
     name: "AI Image Upscaler",
-    description: "Enlarge and enhance your images up to 4x resolution using a built-in ESRGAN neural network directly in your browser.",
+    description: "Enlarge and enhance your images up to 4x resolution using a built-in ESRGAN neural network directly in your browser securely on Fileinator.",
     url: "/image-upscaler",
     featureList: [
       "2x and 4x AI Upscaling",

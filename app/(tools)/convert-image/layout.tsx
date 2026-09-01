@@ -4,7 +4,7 @@ import { getBreadcrumbSchema, getSoftwareAppSchema } from "@/lib/seo/schema";
 
 export const metadata: Metadata = {
   title: "Convert Image Online",
-  description: "Convert images between JPG, PNG, WEBP, GIF, and AVIF formats instantly in your browser. Free, secure, and preserves high image quality.",
+  description: "Convert images between JPG, PNG, WEBP, GIF, and AVIF formats instantly in your browser. Free, secure, and preserves high image quality securely on Fileinator.",
   keywords: [
     "convert image",
     "image converter",
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Convert Image Online — Fileinator",
-    description: "Convert images between JPG, PNG, WEBP, GIF, and AVIF formats instantly in your browser. Free, secure, and preserves high image quality.",
+    description: "Convert images between JPG, PNG, WEBP, GIF, and AVIF formats instantly in your browser. Free, secure, and preserves high image quality securely on Fileinator.",
     url: "/convert-image",
     siteName: "Fileinator",
     type: "website",
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Convert Image Online — Fileinator",
-    description: "Convert images between JPG, PNG, WEBP, GIF, and AVIF formats instantly in your browser. Free, secure, and preserves high image quality.",
+    description: "Convert images between JPG, PNG, WEBP, GIF, and AVIF formats instantly in your browser. Free, secure, and preserves high image quality securely on Fileinator.",
     images: ["/og-image.png"],
   },
 };
@@ -41,7 +41,7 @@ export default function ConvertImageLayout({ children }: { children: React.React
 
   const softwareApp = getSoftwareAppSchema({
     name: "Convert Image",
-    description: "Convert images between JPG, PNG, WEBP, GIF, and AVIF formats instantly in your browser.",
+    description: "Convert images between JPG, PNG, WEBP, GIF, and AVIF formats instantly in your browser securely on Fileinator.",
     url: "/convert-image",
     featureList: [
       "Supports JPG, PNG, WEBP, GIF, AVIF",

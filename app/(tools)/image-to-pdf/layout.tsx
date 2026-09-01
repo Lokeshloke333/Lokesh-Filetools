@@ -41,7 +41,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 
   const softwareApp = getSoftwareAppSchema({
     name: "Image to PDF Converter",
-    description: "Convert JPG, PNG, WEBP, and AVIF images into a single PDF document.",
+    description: "Convert JPG, PNG, WEBP, and AVIF images into a single PDF document securely on Fileinator.",
     url: "/image-to-pdf",
     featureList: [
       "Convert JPG, PNG, WEBP to PDF",

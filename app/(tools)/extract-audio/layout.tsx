@@ -4,7 +4,7 @@ import { getBreadcrumbSchema, getSoftwareAppSchema } from "@/lib/seo/schema";
 
 export const metadata: Metadata = {
   title: "Extract Audio from Video Online Free",
-  description: "Extract high-quality audio from MP4, MOV, AVI, MKV, WEBM and other video formats directly in your browser. Private, secure and completely free.",
+  description: "Extract high-quality audio from MP4, MOV, AVI, MKV, WEBM and other video formats directly in your browser. Private, secure and completely free securely on Fileinator.",
   keywords: [
     "Extract Audio",
     "Video to MP3",
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Extract Audio from Video Online Free — Fileinator",
-    description: "Extract high-quality audio from MP4, MOV, AVI, MKV, WEBM and other video formats directly in your browser. Private, secure and completely free.",
+    description: "Extract high-quality audio from MP4, MOV, AVI, MKV, WEBM and other video formats directly in your browser. Private, secure and completely free securely on Fileinator.",
     url: "/extract-audio",
     siteName: "Fileinator",
     type: "website",
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Extract Audio from Video Online Free — Fileinator",
-    description: "Extract high-quality audio from MP4, MOV, AVI, MKV, WEBM and other video formats directly in your browser. Private, secure and completely free.",
+    description: "Extract high-quality audio from MP4, MOV, AVI, MKV, WEBM and other video formats directly in your browser. Private, secure and completely free securely on Fileinator.",
     images: ["/og-image.png"],
   },
 };
@@ -44,7 +44,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 
   const softwareApp = getSoftwareAppSchema({
     name: "Extract Audio from Video - Fileinator",
-    description: "Extract high-quality audio from MP4, MOV, AVI, MKV, WEBM and other video formats directly in your browser.",
+    description: "Extract high-quality audio from MP4, MOV, AVI, MKV, WEBM and other video formats directly in your browser securely on Fileinator.",
     url: "/extract-audio",
     category: "MultimediaApplication",
     featureList: [

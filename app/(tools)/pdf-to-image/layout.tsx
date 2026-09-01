@@ -41,7 +41,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 
   const softwareApp = getSoftwareAppSchema({
     name: "PDF to Image Converter",
-    description: "Extract and convert pages from your PDF documents into high-quality JPG or PNG images.",
+    description: "Extract and convert pages from your PDF documents into high-quality JPG or PNG images securely on Fileinator.",
     url: "/pdf-to-image",
     featureList: [
       "Extract Pages to JPG/PNG",

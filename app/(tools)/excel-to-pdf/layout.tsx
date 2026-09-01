@@ -3,20 +3,20 @@ import { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Convert Excel to PDF Online | Keep Formatting Intact",
   description:
-    "Convert your Excel spreadsheets (.xlsx, .xls) to PDF documents instantly. Preserve tables, colors, cell formatting, and borders. Free, fast, and secure.",
+    "Convert your Excel spreadsheets (.xlsx, .xls) to PDF documents instantly. Preserve tables, colors, cell formatting, and borders. Free, fast, and secure securely on Fileinator.",
   alternates: {
     canonical: "/excel-to-pdf",
   },
   openGraph: {
     title: "Convert Excel to PDF Online | Keep Formatting Intact",
-    description: "Convert your Excel spreadsheets (.xlsx, .xls) to PDF documents instantly. Preserve tables, colors, cell formatting, and borders.",
+    description: "Convert your Excel spreadsheets (.xlsx, .xls) to PDF documents instantly. Preserve tables, colors, cell formatting, and borders securely on Fileinator.",
     url: "/excel-to-pdf",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
     title: "Excel to PDF Converter",
-    description: "Convert your Excel spreadsheets (.xlsx, .xls) to PDF documents instantly.",
+    description: "Convert your Excel spreadsheets (.xlsx, .xls) to PDF documents instantly securely on Fileinator.",
   },
 };
 
@@ -29,7 +29,7 @@ export default function ExcelToPdfLayout({
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     name: "Excel to PDF Converter",
-    description: "Convert your Excel spreadsheets (.xlsx, .xls) to PDF documents instantly. Preserve tables, colors, cell formatting, and borders.",
+    description: "Convert your Excel spreadsheets (.xlsx, .xls) to PDF documents instantly. Preserve tables, colors, cell formatting, and borders securely on Fileinator.",
     applicationCategory: "BusinessApplication",
     operatingSystem: "Any",
     offers: {

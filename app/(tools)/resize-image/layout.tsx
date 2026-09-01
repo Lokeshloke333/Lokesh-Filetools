@@ -41,7 +41,7 @@ export default function ResizeImageLayout({ children }: { children: React.ReactN
 
   const softwareApp = getSoftwareAppSchema({
     name: "Resize Image",
-    description: "Resize image dimensions by pixels or percentage online for free. Maintain aspect ratio and optimize image size.",
+    description: "Resize image dimensions by pixels or percentage online for free. Maintain aspect ratio and optimize image size securely on Fileinator.",
     url: "/resize-image",
     featureList: [
       "Resize by Pixels or Percentage",

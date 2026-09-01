@@ -3,20 +3,20 @@ import { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Convert PowerPoint to PDF Online | PPT to PDF",
   description:
-    "Convert your PowerPoint presentations (.ppt, .pptx) to high-quality PDF documents. Preserve slide layouts, text, images, and formatting instantly.",
+    "Convert your PowerPoint presentations (.ppt, .pptx) to high-quality PDF documents. Preserve slide layouts, text, images, and formatting instantly securely on Fileinator.",
   alternates: {
     canonical: "/ppt-to-pdf",
   },
   openGraph: {
     title: "Convert PowerPoint to PDF Online | PPT to PDF",
-    description: "Convert your PowerPoint presentations (.ppt, .pptx) to high-quality PDF documents. Preserve slide layouts, text, images, and formatting instantly.",
+    description: "Convert your PowerPoint presentations (.ppt, .pptx) to high-quality PDF documents. Preserve slide layouts, text, images, and formatting instantly securely on Fileinator.",
     url: "/ppt-to-pdf",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
     title: "PowerPoint to PDF Converter",
-    description: "Convert your PowerPoint presentations (.ppt, .pptx) to high-quality PDF documents.",
+    description: "Convert your PowerPoint presentations (.ppt, .pptx) to high-quality PDF documents securely on Fileinator.",
   },
 };
 
@@ -29,7 +29,7 @@ export default function PptToPdfLayout({
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     name: "PowerPoint to PDF Converter",
-    description: "Convert your PowerPoint presentations (.ppt, .pptx) to high-quality PDF documents. Preserve slide layouts, text, images, and formatting instantly.",
+    description: "Convert your PowerPoint presentations (.ppt, .pptx) to high-quality PDF documents. Preserve slide layouts, text, images, and formatting instantly securely on Fileinator.",
     applicationCategory: "BusinessApplication",
     operatingSystem: "Any",
     offers: {

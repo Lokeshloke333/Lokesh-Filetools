@@ -41,7 +41,7 @@ export default function RotateImageLayout({ children }: { children: React.ReactN
 
   const softwareApp = getSoftwareAppSchema({
     name: "Rotate Image",
-    description: "Rotate images 90, 180, or 270 degrees clockwise or counterclockwise online. Flip photos horizontally or vertically.",
+    description: "Rotate images 90, 180, or 270 degrees clockwise or counterclockwise online. Flip photos horizontally or vertically securely on Fileinator.",
     url: "/rotate-image",
     featureList: [
       "Rotate 90, 180, 270 degrees",

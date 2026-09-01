@@ -41,7 +41,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 
   const softwareApp = getSoftwareAppSchema({
     name: "Unlock PDF",
-    description: "Remove password protection from PDF files using the correct password.",
+    description: "Remove password protection from PDF files using the correct password securely on Fileinator.",
     url: "/unlock-pdf",
     featureList: [
       "Remove PDF Password Protection",

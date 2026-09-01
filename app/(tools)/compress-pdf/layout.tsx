@@ -4,7 +4,7 @@ import { getBreadcrumbSchema, getSoftwareAppSchema } from "@/lib/seo/schema";
 
 export const metadata: Metadata = {
   title: "Compress PDF Online Free",
-  description: "Compress PDF files online for free. Reduce file size of your PDF documents quickly while maintaining optimal visual quality for sharing.",
+  description: "Compress PDF files online for free. Reduce file size of your PDF documents quickly while maintaining optimal visual quality for sharing securely on Fileinator.",
   keywords: [
     "compress pdf",
     "reduce pdf size",
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Compress PDF Online Free — Fileinator",
-    description: "Compress PDF files online for free. Reduce file size of your PDF documents quickly while maintaining optimal visual quality for sharing.",
+    description: "Compress PDF files online for free. Reduce file size of your PDF documents quickly while maintaining optimal visual quality for sharing securely on Fileinator.",
     url: "/compress-pdf",
     siteName: "Fileinator",
     type: "website",
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Compress PDF Online Free — Fileinator",
-    description: "Compress PDF files online for free. Reduce file size of your PDF documents quickly while maintaining optimal visual quality for sharing.",
+    description: "Compress PDF files online for free. Reduce file size of your PDF documents quickly while maintaining optimal visual quality for sharing securely on Fileinator.",
     images: ["/og-image.png"],
   },
 };
@@ -41,7 +41,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 
   const softwareApp = getSoftwareAppSchema({
     name: "Compress PDF",
-    description: "Compress PDF files online for free while maintaining visual clarity.",
+    description: "Compress PDF files online for free while maintaining visual clarity securely on Fileinator.",
     url: "/compress-pdf",
     featureList: [
       "Reduce PDF File Size",

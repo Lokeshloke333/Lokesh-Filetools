@@ -3,20 +3,20 @@ import { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Convert PDF to PowerPoint Online | PDF to PPT",
   description:
-    "Convert your PDF documents into editable PowerPoint (.pptx) presentations. Reconstruct slides, extract text, and preserve formatting instantly.",
+    "Convert your PDF documents into editable PowerPoint (.pptx) presentations. Reconstruct slides, extract text, and preserve formatting instantly securely on Fileinator.",
   alternates: {
     canonical: "/pdf-to-ppt",
   },
   openGraph: {
     title: "Convert PDF to PowerPoint Online | PDF to PPT",
-    description: "Convert your PDF documents into editable PowerPoint (.pptx) presentations.",
+    description: "Convert your PDF documents into editable PowerPoint (.pptx) presentations securely on Fileinator.",
     url: "/pdf-to-ppt",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
     title: "PDF to PowerPoint Converter",
-    description: "Convert your PDF documents into editable PowerPoint (.pptx) presentations.",
+    description: "Convert your PDF documents into editable PowerPoint (.pptx) presentations securely on Fileinator.",
   },
 };
 
@@ -29,7 +29,7 @@ export default function PdfToPptLayout({
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     name: "PDF to PowerPoint Converter",
-    description: "Convert your PDF documents into editable PowerPoint (.pptx) presentations. Reconstruct slides, extract text, and preserve formatting instantly.",
+    description: "Convert your PDF documents into editable PowerPoint (.pptx) presentations. Reconstruct slides, extract text, and preserve formatting instantly securely on Fileinator.",
     applicationCategory: "BusinessApplication",
     operatingSystem: "Any",
     offers: {

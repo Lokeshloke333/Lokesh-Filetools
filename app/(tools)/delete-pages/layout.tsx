@@ -3,20 +3,20 @@ import { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Delete PDF Pages Online | Remove PDF Pages Free",
   description:
-    "Remove unwanted pages from a PDF document online for free. Delete single or multiple pages from your PDF file securely. Fast, secure, and easy to use.",
+    "Remove unwanted pages from a PDF document online for free. Delete single or multiple pages from your PDF file securely. Fast, secure, and easy to use securely on Fileinator.",
   alternates: {
     canonical: "/delete-pages",
   },
   openGraph: {
     title: "Delete PDF Pages Online | Remove PDF Pages Free",
-    description: "Remove unwanted pages from a PDF document securely in your browser.",
+    description: "Remove unwanted pages from a PDF document securely in your browser securely on Fileinator.",
     url: "/delete-pages",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
     title: "Delete PDF Pages Online",
-    description: "Remove unwanted pages from a PDF document securely in your browser.",
+    description: "Remove unwanted pages from a PDF document securely in your browser securely on Fileinator.",
   },
 };
 
@@ -29,7 +29,7 @@ export default function DeletePdfLayout({
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     name: "Delete PDF Pages",
-    description: "Remove unwanted pages from a PDF document online for free.",
+    description: "Remove unwanted pages from a PDF document online for free securely on Fileinator.",
     applicationCategory: "BusinessApplication",
     operatingSystem: "Any",
     offers: {

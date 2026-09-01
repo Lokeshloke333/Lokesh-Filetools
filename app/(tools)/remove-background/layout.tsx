@@ -4,7 +4,7 @@ import { getBreadcrumbSchema, getSoftwareAppSchema } from "@/lib/seo/schema";
 
 export const metadata: Metadata = {
   title: "AI Background Remover Online Free",
-  description: "Remove image backgrounds instantly using AI directly in your browser. No uploads, secure, private and completely free.",
+  description: "Remove image backgrounds instantly using AI directly in your browser. No uploads, secure, private and completely free securely on Fileinator.",
   keywords: [
     "AI Background Remover",
     "Remove Background",
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "AI Background Remover Online Free — Fileinator",
-    description: "Remove image backgrounds instantly using AI directly in your browser. No uploads, secure, private and completely free.",
+    description: "Remove image backgrounds instantly using AI directly in your browser. No uploads, secure, private and completely free securely on Fileinator.",
     url: "/remove-background",
     siteName: "Fileinator",
     type: "website",
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "AI Background Remover Online Free — Fileinator",
-    description: "Remove image backgrounds instantly using AI directly in your browser. No uploads, secure, private and completely free.",
+    description: "Remove image backgrounds instantly using AI directly in your browser. No uploads, secure, private and completely free securely on Fileinator.",
     images: ["/og-image.png"],
   },
 };
@@ -44,7 +44,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 
   const softwareApp = getSoftwareAppSchema({
     name: "AI Background Remover - Fileinator",
-    description: "Remove image backgrounds instantly using private AI processing directly inside your browser.",
+    description: "Remove image backgrounds instantly using private AI processing directly inside your browser securely on Fileinator.",
     url: "/remove-background",
     category: "MultimediaApplication",
     featureList: [

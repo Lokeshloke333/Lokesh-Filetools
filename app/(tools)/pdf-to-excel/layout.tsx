@@ -3,20 +3,20 @@ import { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Convert PDF to Excel Online | Extract PDF Tables to XLSX",
   description:
-    "Extract tables and structured data from PDF files and convert them into editable Excel spreadsheets. Free, secure, and fast PDF to Excel converter.",
+    "Extract tables and structured data from PDF files and convert them into editable Excel spreadsheets. Free, secure, and fast PDF to Excel converter securely on Fileinator.",
   alternates: {
     canonical: "/pdf-to-excel",
   },
   openGraph: {
     title: "Convert PDF to Excel Online | Extract PDF Tables to XLSX",
-    description: "Extract tables and structured data from PDF files and convert them into editable Excel spreadsheets.",
+    description: "Extract tables and structured data from PDF files and convert them into editable Excel spreadsheets securely on Fileinator.",
     url: "/pdf-to-excel",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
     title: "PDF to Excel Converter",
-    description: "Extract tables and structured data from PDF files and convert them into editable Excel spreadsheets.",
+    description: "Extract tables and structured data from PDF files and convert them into editable Excel spreadsheets securely on Fileinator.",
   },
 };
 
@@ -29,7 +29,7 @@ export default function PdfToExcelLayout({
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     name: "PDF to Excel Converter",
-    description: "Extract tables and structured data from PDF files and convert them into editable Excel spreadsheets.",
+    description: "Extract tables and structured data from PDF files and convert them into editable Excel spreadsheets securely on Fileinator.",
     applicationCategory: "BusinessApplication",
     operatingSystem: "Any",
     offers: {

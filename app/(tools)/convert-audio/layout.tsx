@@ -3,20 +3,20 @@ import { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Universal Audio Converter | MP3, WAV, FLAC & More",
   description:
-    "Convert audio files between MP3, WAV, AAC, FLAC, OGG, and AIFF. Preserve quality and metadata instantly in your browser.",
+    "Convert audio files between MP3, WAV, AAC, FLAC, OGG, and AIFF. Preserve quality and metadata instantly in your browser securely on Fileinator.",
   alternates: {
     canonical: "/convert-audio",
   },
   openGraph: {
     title: "Universal Audio Converter",
-    description: "Convert audio files between MP3, WAV, AAC, FLAC, OGG, and AIFF.",
+    description: "Convert audio files between MP3, WAV, AAC, FLAC, OGG, and AIFF securely on Fileinator.",
     url: "/convert-audio",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
     title: "Universal Audio Converter",
-    description: "Convert audio files between MP3, WAV, AAC, FLAC, OGG, and AIFF.",
+    description: "Convert audio files between MP3, WAV, AAC, FLAC, OGG, and AIFF securely on Fileinator.",
   },
 };
 
@@ -29,7 +29,7 @@ export default function ConvertAudioLayout({
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     name: "Universal Audio Converter",
-    description: "Convert audio files between popular formats directly in your browser without uploading to a server.",
+    description: "Convert audio files between popular formats directly in your browser without uploading to a server securely on Fileinator.",
     applicationCategory: "MultimediaApplication",
     operatingSystem: "Any",
     offers: {

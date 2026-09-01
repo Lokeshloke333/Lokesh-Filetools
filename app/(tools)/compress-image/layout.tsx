@@ -41,7 +41,7 @@ export default function CompressImageLayout({ children }: { children: React.Reac
 
   const softwareApp = getSoftwareAppSchema({
     name: "Compress Image",
-    description: "Compress JPG, PNG and WebP images online without losing quality.",
+    description: "Compress JPG, PNG and WebP images online without losing quality securely on Fileinator.",
     url: "/compress-image",
     featureList: [
       "Supports JPG, PNG, WebP",

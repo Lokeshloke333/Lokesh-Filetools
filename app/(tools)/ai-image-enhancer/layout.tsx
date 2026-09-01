@@ -4,7 +4,7 @@ import { getBreadcrumbSchema, getSoftwareAppSchema } from "@/lib/seo/schema";
 
 export const metadata: Metadata = {
   title: "AI Image Enhancer - Free Auto Color & Detail Boost",
-  description: "Instantly enhance your images. Use Auto Enhance or manually adjust brightness, contrast, saturation, vibrance, sharpen, and denoise directly in your browser. 100% free.",
+  description: "Instantly enhance your images. Use Auto Enhance or manually adjust brightness, contrast, saturation, vibrance, sharpen, and denoise directly in your browser. 100% free securely on Fileinator.",
   keywords: [
     "ai image enhancer",
     "auto enhance image",
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "AI Image Enhancer — Fileinator",
-    description: "Instantly enhance your images. Use Auto Enhance or manually adjust brightness, contrast, saturation, vibrance, sharpen, and denoise.",
+    description: "Instantly enhance your images. Use Auto Enhance or manually adjust brightness, contrast, saturation, vibrance, sharpen, and denoise securely on Fileinator.",
     url: "/ai-image-enhancer",
     siteName: "Fileinator",
     type: "website",
@@ -35,7 +35,7 @@ export default function AIImageEnhancerLayout({ children }: { children: React.Re
 
   const softwareApp = getSoftwareAppSchema({
     name: "AI Image Enhancer",
-    description: "Instantly enhance your images using advanced algorithmic processing right in your browser. Features auto-enhance, sharpening, denoising, and batch processing.",
+    description: "Instantly enhance your images using advanced algorithmic processing right in your browser. Features auto-enhance, sharpening, denoising, and batch processing securely on Fileinator.",
     url: "/ai-image-enhancer",
     featureList: [
       "Auto Enhance (Smart Histogram Analysis)",

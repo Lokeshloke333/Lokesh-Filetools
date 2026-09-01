@@ -4,7 +4,7 @@ import "./globals.css";
 import { Toaster } from "sonner";
 import { siteConfig } from "@/lib/site.config";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { getOrganizationSchema, getWebSiteSchema } from "@/lib/seo/schema";
+import { getOrganizationSchema, getWebSiteSchema, getWebApplicationSchema } from "@/lib/seo/schema";
 import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
 import { MicrosoftClarity } from "@/components/analytics/MicrosoftClarity";
 import { Analytics } from "@vercel/analytics/next";
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     default: "Fileinator",
     template: "%s — Fileinator",
   },
-  description: "Fileinator is a comprehensive collection of free online file tools. Compress, convert, edit, and optimize files securely in your browser using our PDF tools, image tools, video tools, and audio tools.",
+  description: "Fileinator is an all-in-one online file toolkit with free tools to compress, convert, resize, edit, merge, split and optimize images, PDFs, videos, audio and more.",
   keywords: [
     "online file tools",
     "online image tools",
@@ -62,7 +62,7 @@ export const metadata: Metadata = {
     url: siteConfig.url,
     siteName: "Fileinator",
     title: "Fileinator — All-in-One File Toolkit",
-    description: "Fileinator is a comprehensive collection of free online file tools. Compress, convert, edit, and optimize files securely in your browser using our PDF tools, image tools, video tools, and audio tools.",
+    description: "Fileinator is an all-in-one online file toolkit with free tools to compress, convert, resize, edit, merge, split and optimize images, PDFs, videos, audio and more.",
     images: [
       {
         url: "/og-image.png",
@@ -75,7 +75,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Fileinator — All-in-One File Toolkit",
-    description: "Fileinator is a comprehensive collection of free online file tools. Compress, convert, edit, and optimize files securely in your browser using our PDF tools, image tools, video tools, and audio tools.",
+    description: "Fileinator is an all-in-one online file toolkit with free tools to compress, convert, resize, edit, merge, split and optimize images, PDFs, videos, audio and more.",
     images: ["/og-image.png"],
     creator: "@Fileinator",
   },
@@ -111,11 +111,12 @@ export default function RootLayout({
 }>) {
   const organizationSchema = getOrganizationSchema();
   const webSiteSchema = getWebSiteSchema();
+  const webApplicationSchema = getWebApplicationSchema();
 
   return (
     <html lang="en" className="scroll-smooth">
       <head>
-        <JsonLd data={[organizationSchema, webSiteSchema]} />
+        <JsonLd data={[organizationSchema, webSiteSchema, webApplicationSchema]} />
       </head>
       <body className={`${inter.className} antialiased`}>
         {children}

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Merge Audio Files Online | Join MP3, WAV, M4A — Fileinator",
-  description: "Merge multiple audio files into a single track online for free. Secure, fast, and works directly in your browser. Join MP3, WAV, FLAC, M4A, OGG, and more.",
+  description: "Merge multiple audio files into a single track online for free. Secure, fast, and works directly in your browser. Join MP3, WAV, FLAC, M4A, OGG, and more securely on Fileinator.",
   keywords: [
     "merge audio",
     "join audio files",
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Merge Audio Files Online | Join MP3, WAV, M4A",
-    description: "Combine multiple audio files into a single track online for free. Secure, fast browser processing. No uploads required.",
+    description: "Combine multiple audio files into a single track online for free. Secure, fast browser processing. No uploads required securely on Fileinator.",
     url: "/merge-audio",
     siteName: "Fileinator",
     type: "website",
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Merge Audio Files Online | Join MP3, WAV, M4A",
-    description: "Combine multiple audio files into a single track online for free. Secure, fast browser processing. No uploads required.",
+    description: "Combine multiple audio files into a single track online for free. Secure, fast browser processing. No uploads required securely on Fileinator.",
   },
 };
 

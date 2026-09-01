@@ -4,7 +4,7 @@ import { getBreadcrumbSchema, getSoftwareAppSchema } from "@/lib/seo/schema";
 
 export const metadata: Metadata = {
   title: "Merge PDF Online Free",
-  description: "Merge multiple PDF files into one document online for free. Secure browser-based PDF merger with drag-and-drop page reordering.",
+  description: "Merge multiple PDF files into one document online for free. Secure browser-based PDF merger with drag-and-drop page reordering securely on Fileinator.",
   keywords: [
     "merge pdf",
     "combine pdf",
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Merge PDF Online Free — Fileinator",
-    description: "Merge multiple PDF files into one document online for free. Secure browser-based PDF merger with drag-and-drop page reordering.",
+    description: "Merge multiple PDF files into one document online for free. Secure browser-based PDF merger with drag-and-drop page reordering securely on Fileinator.",
     url: "/merge-pdf",
     siteName: "Fileinator",
     type: "website",
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Merge PDF Online Free — Fileinator",
-    description: "Merge multiple PDF files into one document online for free. Secure browser-based PDF merger with drag-and-drop page reordering.",
+    description: "Merge multiple PDF files into one document online for free. Secure browser-based PDF merger with drag-and-drop page reordering securely on Fileinator.",
     images: ["/og-image.png"],
   },
 };
@@ -41,7 +41,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 
   const softwareApp = getSoftwareAppSchema({
     name: "Merge PDF",
-    description: "Merge multiple PDF files into one document online for free.",
+    description: "Merge multiple PDF files into one document online for free securely on Fileinator.",
     url: "/merge-pdf",
     featureList: [
       "Combine Multiple PDFs",

@@ -3,20 +3,20 @@ import { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Trim Audio Online | Cut MP3, WAV, M4A",
   description:
-    "Trim and cut your audio files online. Easily remove unwanted parts from MP3, WAV, AAC and other audio formats directly in your browser. Max 200MB.",
+    "Trim and cut your audio files online. Easily remove unwanted parts from MP3, WAV, AAC and other audio formats directly in your browser. Max 200MB securely on Fileinator.",
   alternates: {
     canonical: "/trim-audio",
   },
   openGraph: {
     title: "Trim Audio Online",
-    description: "Trim and cut audio files directly in your browser without uploading to a server.",
+    description: "Trim and cut audio files directly in your browser without uploading to a server securely on Fileinator.",
     url: "/trim-audio",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
     title: "Trim Audio Online",
-    description: "Remove unwanted parts from audio files.",
+    description: "Remove unwanted parts from audio files securely on Fileinator.",
   },
 };
 
@@ -29,7 +29,7 @@ export default function TrimAudioLayout({
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     name: "Audio Trimmer",
-    description: "Trim and cut audio files up to 200MB locally in your browser.",
+    description: "Trim and cut audio files up to 200MB locally in your browser securely on Fileinator.",
     applicationCategory: "MultimediaApplication",
     operatingSystem: "Any",
     offers: {

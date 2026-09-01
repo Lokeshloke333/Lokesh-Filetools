@@ -4,7 +4,7 @@ import { getBreadcrumbSchema, getSoftwareAppSchema } from "@/lib/seo/schema";
 
 export const metadata: Metadata = {
   title: "Image Color Picker Online - Extract HEX, RGB, CMYK from Images",
-  description: "Free online color picker. Upload an image to extract exact colors in HEX, RGB, HSL, and CMYK formats. Automatically generate beautiful color palettes.",
+  description: "Free online color picker. Upload an image to extract exact colors in HEX, RGB, HSL, and CMYK formats. Automatically generate beautiful color palettes securely on Fileinator.",
   keywords: [
     "color picker",
     "image color picker",
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Image Color Picker — Fileinator",
-    description: "Extract exact colors from any image. Generate beautiful color palettes instantly.",
+    description: "Extract exact colors from any image. Generate beautiful color palettes instantly securely on Fileinator.",
     url: "/color-picker",
     siteName: "Fileinator",
     type: "website",
@@ -34,7 +34,7 @@ export default function ColorPickerLayout({ children }: { children: React.ReactN
 
   const softwareApp = getSoftwareAppSchema({
     name: "Image Color Picker",
-    description: "Extract exact colors from any image and automatically generate color palettes.",
+    description: "Extract exact colors from any image and automatically generate color palettes securely on Fileinator.",
     url: "/color-picker",
     featureList: [
       "Extract HEX, RGB, HSL, HSV, CMYK",

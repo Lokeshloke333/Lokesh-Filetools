@@ -3,20 +3,20 @@ import { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Watermark PDF | Add Text or Image Watermarks to PDF",
   description:
-    "Add a custom text or image watermark to your PDF files online. Protect your documents with customizable stamps, logos, and overlays. Free, fast, and secure.",
+    "Add a custom text or image watermark to your PDF files online. Protect your documents with customizable stamps, logos, and overlays. Free, fast, and secure securely on Fileinator.",
   alternates: {
     canonical: "/watermark-pdf",
   },
   openGraph: {
     title: "Watermark PDF | Add Text or Image Watermarks to PDF",
-    description: "Add a custom text or image watermark to your PDF files online. Protect your documents with customizable stamps, logos, and overlays.",
+    description: "Add a custom text or image watermark to your PDF files online. Protect your documents with customizable stamps, logos, and overlays securely on Fileinator.",
     url: "/watermark-pdf",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
     title: "Watermark PDF Online",
-    description: "Add a custom text or image watermark to your PDF files online.",
+    description: "Add a custom text or image watermark to your PDF files online securely on Fileinator.",
   },
 };
 
@@ -29,7 +29,7 @@ export default function WatermarkPdfLayout({
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     name: "Watermark PDF",
-    description: "Add a custom text or image watermark to your PDF files online. Protect your documents with customizable stamps, logos, and overlays.",
+    description: "Add a custom text or image watermark to your PDF files online. Protect your documents with customizable stamps, logos, and overlays securely on Fileinator.",
     applicationCategory: "BusinessApplication",
     operatingSystem: "Any",
     offers: {

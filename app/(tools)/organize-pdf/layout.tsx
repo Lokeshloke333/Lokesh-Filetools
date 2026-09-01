@@ -3,20 +3,20 @@ import { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Organize PDF Pages | Reorder, Delete, and Rotate PDF Pages Online",
   description:
-    "Organize your PDF files by sorting, rearranging, deleting, and rotating pages in an intuitive, visual workspace. Fast, secure, and free online tool.",
+    "Organize your PDF files by sorting, rearranging, deleting, and rotating pages in an intuitive, visual workspace. Fast, secure, and free online tool securely on Fileinator.",
   alternates: {
     canonical: "/organize-pdf",
   },
   openGraph: {
     title: "Organize PDF Pages | Reorder, Delete, and Rotate PDF Pages Online",
-    description: "Organize your PDF files by sorting, rearranging, deleting, and rotating pages in an intuitive, visual workspace.",
+    description: "Organize your PDF files by sorting, rearranging, deleting, and rotating pages in an intuitive, visual workspace securely on Fileinator.",
     url: "/organize-pdf",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
     title: "Organize PDF Pages Online",
-    description: "Organize your PDF files by sorting, rearranging, deleting, and rotating pages in an intuitive, visual workspace.",
+    description: "Organize your PDF files by sorting, rearranging, deleting, and rotating pages in an intuitive, visual workspace securely on Fileinator.",
   },
 };
 
@@ -29,7 +29,7 @@ export default function OrganizePdfLayout({
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     name: "Organize PDF Pages",
-    description: "Organize your PDF files by sorting, rearranging, deleting, and rotating pages in an intuitive, visual workspace.",
+    description: "Organize your PDF files by sorting, rearranging, deleting, and rotating pages in an intuitive, visual workspace securely on Fileinator.",
     applicationCategory: "BusinessApplication",
     operatingSystem: "Any",
     offers: {

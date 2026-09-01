@@ -3,20 +3,20 @@ import { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Rotate PDF Pages Online | Free Document Rotator",
   description:
-    "Rotate PDF pages online for free. Turn PDF pages 90, 180, or 270 degrees. Rotate specific pages or all pages permanently. Fast, secure, and easy to use.",
+    "Rotate PDF pages online for free. Turn PDF pages 90, 180, or 270 degrees. Rotate specific pages or all pages permanently. Fast, secure, and easy to use securely on Fileinator.",
   alternates: {
     canonical: "/rotate-pdf",
   },
   openGraph: {
     title: "Rotate PDF Pages Online | Free Document Rotator",
-    description: "Rotate PDF pages 90, 180, or 270 degrees. Rotate specific pages or all pages permanently.",
+    description: "Rotate PDF pages 90, 180, or 270 degrees. Rotate specific pages or all pages permanently securely on Fileinator.",
     url: "/rotate-pdf",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
     title: "Rotate PDF Pages Online",
-    description: "Rotate PDF pages 90, 180, or 270 degrees online for free.",
+    description: "Rotate PDF pages 90, 180, or 270 degrees online for free securely on Fileinator.",
   },
 };
 
@@ -29,7 +29,7 @@ export default function RotatePdfLayout({
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     name: "Rotate PDF",
-    description: "Rotate PDF pages 90, 180, or 270 degrees online.",
+    description: "Rotate PDF pages 90, 180, or 270 degrees online securely on Fileinator.",
     applicationCategory: "BusinessApplication",
     operatingSystem: "Any",
     offers: {

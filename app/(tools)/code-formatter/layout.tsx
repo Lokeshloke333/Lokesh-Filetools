@@ -4,7 +4,7 @@ import { getBreadcrumbSchema, getSoftwareAppSchema } from "@/lib/seo/schema";
 
 export const metadata: Metadata = {
   title: "Free Code Formatter Online - Validate, Minify & Beautify",
-  description: "Professional Code Formatter. Format, minify, and parse HTML, XML, CSS, JS, JSON, Python, and PHP instantly. Clean code and find errors.",
+  description: "Professional Code Formatter. Format, minify, and parse HTML, XML, CSS, JS, JSON, Python, and PHP instantly. Clean code and find errors securely on Fileinator.",
   keywords: [
     "code formatter",
     "json formatter",
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Code Formatter — Fileinator",
-    description: "Format, minify, and validate HTML, XML, CSS, JS, JSON, Python, and PHP instantly.",
+    description: "Format, minify, and validate HTML, XML, CSS, JS, JSON, Python, and PHP instantly securely on Fileinator.",
     url: "/code-formatter",
     siteName: "Fileinator",
     type: "website",
@@ -39,7 +39,7 @@ export default function CodeFormatterLayout({ children }: { children: React.Reac
 
   const softwareApp = getSoftwareAppSchema({
     name: "Code Formatter",
-    description: "Format, minify, and parse HTML, XML, CSS, JS, JSON, Python, and PHP instantly.",
+    description: "Format, minify, and parse HTML, XML, CSS, JS, JSON, Python, and PHP instantly securely on Fileinator.",
     url: "/code-formatter",
     featureList: [
       "Multi-language Formatting and Minification",

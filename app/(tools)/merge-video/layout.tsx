@@ -4,14 +4,14 @@ import { getBreadcrumbSchema, getSoftwareAppSchema } from "@/lib/seo/schema";
 
 export const metadata: Metadata = {
   title: "Merge Video Online Free — Fileinator",
-  description: "Combine and merge multiple video files (MP4, MOV, WEBM) together instantly in your browser. Fast, secure, and completely free.",
+  description: "Combine and merge multiple video files (MP4, MOV, WEBM) together instantly in your browser. Fast, secure, and completely free securely on Fileinator.",
   keywords: ["merge video", "combine video", "join video", "video merger", "fileinator video"],
   alternates: {
     canonical: "/merge-video"
   },
   openGraph: {
     title: "Merge Video Online Free — Fileinator",
-    description: "Combine and merge multiple video files (MP4, MOV, WEBM) together instantly in your browser. Fast, secure, and completely free.",
+    description: "Combine and merge multiple video files (MP4, MOV, WEBM) together instantly in your browser. Fast, secure, and completely free securely on Fileinator.",
     url: "/merge-video"
   }
 };
@@ -30,7 +30,7 @@ export default function MergeVideoLayout({
 
   const softwareApp = getSoftwareAppSchema({
     name: "Video Merger",
-    description: "Combine multiple video files together instantly in your browser.",
+    description: "Combine multiple video files together instantly in your browser securely on Fileinator.",
     url: "https://fileinator.com/merge-video",
     featureList: [
       "Merge MP4, MOV, WEBM",

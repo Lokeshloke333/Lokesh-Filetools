@@ -15,9 +15,9 @@ import { getSoftwareAppSchema, getFaqSchema } from "@/lib/seo/schema";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Fileinator — All-in-One File Toolkit",
+    absolute: "Fileinator – 100+ Free Online File Tools",
   },
-  description: "Fileinator is a comprehensive collection of free online file tools. Compress, convert, edit, and optimize files securely in your browser using our PDF tools, image tools, video tools, and audio tools.",
+  description: "Fileinator is an all-in-one online file toolkit with free tools to compress, convert, resize, edit, merge, split and optimize images, PDFs, videos, audio and more.",
   keywords: [
     "free online file tools",
     "online pdf tools",
@@ -33,8 +33,8 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   openGraph: {
-    title: "Fileinator — All-in-One File Toolkit",
-    description: "Fileinator is a comprehensive collection of free online file tools. Compress, convert, edit, and optimize files securely in your browser using our PDF tools, image tools, video tools, and audio tools.",
+    title: "Fileinator – 100+ Free Online File Tools",
+    description: "Fileinator is an all-in-one online file toolkit with free tools to compress, convert, resize, edit, merge, split and optimize images, PDFs, videos, audio and more.",
     url: "/",
     siteName: "Fileinator",
     type: "website",
@@ -42,8 +42,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Fileinator — All-in-One File Toolkit",
-    description: "Fileinator is a comprehensive collection of free online file tools. Compress, convert, edit, and optimize files securely in your browser using our PDF tools, image tools, video tools, and audio tools.",
+    title: "Fileinator – 100+ Free Online File Tools",
+    description: "Fileinator is an all-in-one online file toolkit with free tools to compress, convert, resize, edit, merge, split and optimize images, PDFs, videos, audio and more.",
     images: ["/og-image.png"],
   },
 };

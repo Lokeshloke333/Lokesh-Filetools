@@ -4,7 +4,7 @@ import { getBreadcrumbSchema, getSoftwareAppSchema } from "@/lib/seo/schema";
 
 export const metadata: Metadata = {
   title: "Free Barcode Generator - Create Code128, UPC, EAN",
-  description: "Generate professional barcodes instantly. Supports Code128, Code39, EAN-13, UPC, and more. Download as high-quality PNG, SVG, or PDF. 100% free and secure.",
+  description: "Generate professional barcodes instantly. Supports Code128, Code39, EAN-13, UPC, and more. Download as high-quality PNG, SVG, or PDF. 100% free and secure securely on Fileinator.",
   keywords: [
     "barcode generator",
     "create barcode",
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Barcode Generator — Fileinator",
-    description: "Generate professional barcodes instantly. Supports Code128, Code39, EAN-13, UPC, and more.",
+    description: "Generate professional barcodes instantly. Supports Code128, Code39, EAN-13, UPC, and more securely on Fileinator.",
     url: "/barcode-generator",
     siteName: "Fileinator",
     type: "website",
@@ -35,7 +35,7 @@ export default function BarcodeGeneratorLayout({ children }: { children: React.R
 
   const softwareApp = getSoftwareAppSchema({
     name: "Barcode Generator",
-    description: "Generate Code128, EAN, UPC, and other barcodes instantly. Export as PNG, SVG, or PDF.",
+    description: "Generate Code128, EAN, UPC, and other barcodes instantly. Export as PNG, SVG, or PDF securely on Fileinator.",
     url: "/barcode-generator",
     featureList: [
       "10+ Barcode Formats (Code128, EAN, UPC, ITF, etc.)",

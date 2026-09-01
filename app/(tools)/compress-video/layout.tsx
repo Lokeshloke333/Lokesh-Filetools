@@ -4,14 +4,14 @@ import { getBreadcrumbSchema, getSoftwareAppSchema } from "@/lib/seo/schema";
 
 export const metadata: Metadata = {
   title: "Compress Video Online Free — Fileinator",
-  description: "Reduce video file sizes (MP4, MOV, WEBM) instantly in your browser without quality loss. Secure, fast, and 100% free.",
+  description: "Reduce video file sizes (MP4, MOV, WEBM) instantly in your browser without quality loss. Secure, fast, and 100% free securely on Fileinator.",
   keywords: ["compress video", "reduce video size", "shrink video", "mp4 compressor", "fileinator video"],
   alternates: {
     canonical: "/compress-video"
   },
   openGraph: {
     title: "Compress Video Online Free — Fileinator",
-    description: "Reduce video file sizes (MP4, MOV, WEBM) instantly in your browser without quality loss. Secure, fast, and 100% free.",
+    description: "Reduce video file sizes (MP4, MOV, WEBM) instantly in your browser without quality loss. Secure, fast, and 100% free securely on Fileinator.",
     url: "/compress-video"
   }
 };
@@ -30,7 +30,7 @@ export default function CompressVideoLayout({
 
   const softwareApp = getSoftwareAppSchema({
     name: "Video Compressor",
-    description: "Reduce video file sizes instantly in your browser without quality loss.",
+    description: "Reduce video file sizes instantly in your browser without quality loss securely on Fileinator.",
     url: "https://fileinator.com/compress-video",
     featureList: [
       "Compress MP4, MOV, WEBM",

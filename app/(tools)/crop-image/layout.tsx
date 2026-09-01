@@ -4,7 +4,7 @@ import { getBreadcrumbSchema, getSoftwareAppSchema } from "@/lib/seo/schema";
 
 export const metadata: Metadata = {
   title: "Crop Image Online",
-  description: "Crop photos and images online to custom dimensions or preset aspect ratios like 16:9, 4:3, and 1:1. Simple, fast, and free browser image cropper.",
+  description: "Crop photos and images online to custom dimensions or preset aspect ratios like 16:9, 4:3, and 1:1. Simple, fast, and free browser image cropper securely on Fileinator.",
   keywords: [
     "crop image",
     "online photo cropper",
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Crop Image Online — Fileinator",
-    description: "Crop photos and images online to custom dimensions or preset aspect ratios like 16:9, 4:3, and 1:1. Simple, fast, and free browser image cropper.",
+    description: "Crop photos and images online to custom dimensions or preset aspect ratios like 16:9, 4:3, and 1:1. Simple, fast, and free browser image cropper securely on Fileinator.",
     url: "/crop-image",
     siteName: "Fileinator",
     type: "website",
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Crop Image Online — Fileinator",
-    description: "Crop photos and images online to custom dimensions or preset aspect ratios like 16:9, 4:3, and 1:1. Simple, fast, and free browser image cropper.",
+    description: "Crop photos and images online to custom dimensions or preset aspect ratios like 16:9, 4:3, and 1:1. Simple, fast, and free browser image cropper securely on Fileinator.",
     images: ["/og-image.png"],
   },
 };
@@ -41,7 +41,7 @@ export default function CropImageLayout({ children }: { children: React.ReactNod
 
   const softwareApp = getSoftwareAppSchema({
     name: "Crop Image",
-    description: "Crop photos and images online to custom dimensions or preset aspect ratios like 16:9, 4:3, and 1:1.",
+    description: "Crop photos and images online to custom dimensions or preset aspect ratios like 16:9, 4:3, and 1:1 securely on Fileinator.",
     url: "/crop-image",
     featureList: [
       "Custom Dimensions",

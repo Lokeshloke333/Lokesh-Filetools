@@ -187,6 +187,14 @@ export function Hero() {
           </h1>
         </motion.div>
 
+        {/* Brand Statement */}
+        <motion.p
+          variants={itemVariants}
+          className="text-base md:text-lg 2xl:text-xl text-slate-700 font-medium mb-2 max-w-[740px]"
+        >
+          Fileinator is a free online toolkit for everyday file tasks.
+        </motion.p>
+
         {/* Description */}
         <motion.p
           variants={itemVariants}

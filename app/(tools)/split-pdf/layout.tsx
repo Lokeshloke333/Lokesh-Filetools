@@ -4,7 +4,7 @@ import { getBreadcrumbSchema, getSoftwareAppSchema } from "@/lib/seo/schema";
 
 export const metadata: Metadata = {
   title: "Split PDF Online",
-  description: "Easily split your PDF document into multiple files, extract specific pages, or divide by page ranges. Fast, secure, and free online PDF splitter.",
+  description: "Easily split your PDF document into multiple files, extract specific pages, or divide by page ranges. Fast, secure, and free online PDF splitter securely on Fileinator.",
   keywords: [
     "split pdf",
     "extract pdf pages",
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Split PDF Online — Fileinator",
-    description: "Easily split your PDF document into multiple files, extract specific pages, or divide by page ranges. Fast, secure, and free online PDF splitter.",
+    description: "Easily split your PDF document into multiple files, extract specific pages, or divide by page ranges. Fast, secure, and free online PDF splitter securely on Fileinator.",
     url: "/split-pdf",
     siteName: "Fileinator",
     type: "website",
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Split PDF Online — Fileinator",
-    description: "Easily split your PDF document into multiple files, extract specific pages, or divide by page ranges. Fast, secure, and free online PDF splitter.",
+    description: "Easily split your PDF document into multiple files, extract specific pages, or divide by page ranges. Fast, secure, and free online PDF splitter securely on Fileinator.",
     images: ["/og-image.png"],
   },
 };
@@ -41,7 +41,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 
   const softwareApp = getSoftwareAppSchema({
     name: "Split PDF",
-    description: "Easily split your PDF document into multiple files or extract specific pages.",
+    description: "Easily split your PDF document into multiple files or extract specific pages securely on Fileinator.",
     url: "/split-pdf",
     featureList: [
       "Extract Specific Pages",

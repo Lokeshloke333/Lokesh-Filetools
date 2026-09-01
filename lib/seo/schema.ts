@@ -4,11 +4,11 @@ export function getOrganizationSchema() {
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
-    name: siteConfig.name,
+    name: "Fileinator",
     url: siteConfig.url,
     logo: `${siteConfig.url}/logo.svg`,
-    description: siteConfig.description,
-    sameAs: [],
+    description: "Fileinator is an all-in-one online file toolkit with free tools to compress, convert, resize, edit, merge, split and optimize images, PDFs, videos, audio and more.",
+    sameAs: [], // Leave empty as no official profiles provided
   };
 }
 
@@ -16,9 +16,10 @@ export function getWebSiteSchema() {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: siteConfig.name,
+    name: "Fileinator",
+    alternateName: "Fileinator Online File Tools",
     url: siteConfig.url,
-    description: siteConfig.description,
+    description: "Fileinator is an all-in-one online file toolkit with free tools to compress, convert, resize, edit, merge, split and optimize images, PDFs, videos, audio and more.",
     inLanguage: siteConfig.locale,
     publisher: {
       "@type": "Organization",
@@ -32,6 +33,24 @@ export function getWebSiteSchema() {
         urlTemplate: `${siteConfig.url}/tools?q={search_term_string}`
       },
       "query-input": "required name=search_term_string"
+    },
+  };
+}
+
+export function getWebApplicationSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: "Fileinator",
+    url: siteConfig.url,
+    description: "Fileinator is an all-in-one online file toolkit with free tools to compress, convert, resize, edit, merge, split and optimize images, PDFs, videos, audio and more.",
+    applicationCategory: "UtilitiesApplication",
+    browserRequirements: "Requires a modern web browser",
+    operatingSystem: "All",
+    offers: {
+      "@type": "Offer",
+      price: "0",
+      priceCurrency: "USD",
     },
   };
 }

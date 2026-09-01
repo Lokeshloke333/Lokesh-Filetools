@@ -4,7 +4,7 @@ import { getBreadcrumbSchema, getSoftwareAppSchema } from "@/lib/seo/schema";
 
 export const metadata: Metadata = {
   title: "Word to PDF Converter Online",
-  description: "Convert DOC and DOCX files to PDF online for free while preserving formatting. Fast, secure, browser-based Word to PDF converter.",
+  description: "Convert DOC and DOCX files to PDF online for free while preserving formatting. Fast, secure, browser-based Word to PDF converter securely on Fileinator.",
   keywords: [
     "word to pdf",
     "docx to pdf",
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Word to PDF Converter Online — Fileinator",
-    description: "Convert DOC and DOCX files to PDF online for free while preserving formatting. Fast, secure, browser-based Word to PDF converter.",
+    description: "Convert DOC and DOCX files to PDF online for free while preserving formatting. Fast, secure, browser-based Word to PDF converter securely on Fileinator.",
     url: "/word-to-pdf",
     siteName: "Fileinator",
     type: "website",
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Word to PDF Converter Online — Fileinator",
-    description: "Convert DOC and DOCX files to PDF online for free while preserving formatting. Fast, secure, browser-based Word to PDF converter.",
+    description: "Convert DOC and DOCX files to PDF online for free while preserving formatting. Fast, secure, browser-based Word to PDF converter securely on Fileinator.",
     images: ["/og-image.png"],
   },
 };
@@ -41,7 +41,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 
   const softwareApp = getSoftwareAppSchema({
     name: "Word to PDF Converter",
-    description: "Convert DOC and DOCX files to PDF online for free while preserving formatting.",
+    description: "Convert DOC and DOCX files to PDF online for free while preserving formatting securely on Fileinator.",
     url: "/word-to-pdf",
     featureList: [
       "Convert DOC and DOCX to PDF",

@@ -3,20 +3,20 @@ import { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Compress Audio Online | Reduce Audio File Size",
   description:
-    "Compress MP3, WAV, M4A, and other audio files online. Reduce audio file size without losing quality directly in your browser. Max 200MB.",
+    "Compress MP3, WAV, M4A, and other audio files online. Reduce audio file size without losing quality directly in your browser. Max 200MB securely on Fileinator.",
   alternates: {
     canonical: "/compress-audio",
   },
   openGraph: {
     title: "Compress Audio Online",
-    description: "Compress audio files directly in your browser without uploading to a server.",
+    description: "Compress audio files directly in your browser without uploading to a server securely on Fileinator.",
     url: "/compress-audio",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
     title: "Compress Audio Online",
-    description: "Reduce audio file size without losing quality.",
+    description: "Reduce audio file size without losing quality securely on Fileinator.",
   },
 };
 
@@ -29,7 +29,7 @@ export default function CompressAudioLayout({
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     name: "Audio Compressor",
-    description: "Compress audio files up to 200MB locally in your browser to save storage space.",
+    description: "Compress audio files up to 200MB locally in your browser to save storage space securely on Fileinator.",
     applicationCategory: "MultimediaApplication",
     operatingSystem: "Any",
     offers: {
