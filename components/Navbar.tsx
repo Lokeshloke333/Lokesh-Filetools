@@ -53,24 +53,24 @@ export function Navbar() {
             animation: 'border-pan 15s linear infinite'
           }}
         />
-        <div className="w-full px-4 lg:px-6 h-14 lg:h-16 flex items-center justify-between gap-4 relative z-10">
+        <div className="w-full px-3 lg:px-4 xl:px-6 h-14 lg:h-16 flex items-center justify-between gap-2 xl:gap-4 relative z-10">
         
         {/* Left Section: Logo & Search */}
-        <div className="flex items-center gap-6 flex-1 md:flex-none">
+        <div className="flex items-center gap-3 xl:gap-6 flex-1 lg:flex-none flex-shrink min-w-0">
           {/* Logo */}
           <Link href="/" className="flex items-center flex-shrink-0">
-            <Image src="/logo.svg" alt="Fileinator Logo" width={180} height={40} className="w-[180px] h-auto" priority />
+            <Image src="/logo.svg" alt="Fileinator Logo" width={180} height={40} className="w-[140px] xl:w-[180px] h-auto" priority />
           </Link>
           
           {/* Desktop Search Bar */}
-          <div className="hidden lg:flex relative ml-4 xl:ml-8">
-            <GlobalSearch className="w-[240px] xl:w-[320px]" />
+          <div className="hidden lg:flex relative w-full max-w-[200px] xl:max-w-[260px] flex-shrink min-w-[120px]">
+            <GlobalSearch className="w-full" />
           </div>
         </div>
 
         {/* Desktop Nav Links */}
-        <nav className="hidden lg:flex items-center justify-center flex-1">
-          <div className="flex items-center gap-1 xl:gap-2 px-2 py-1.5 rounded-full bg-slate-50/50 border border-slate-100/50">
+        <nav className="hidden lg:flex items-center justify-center flex-shrink min-w-0">
+          <div className="flex items-center gap-0.5 xl:gap-1 px-1.5 py-1.5 rounded-full bg-slate-50/50 border border-slate-100/50 flex-shrink min-w-0">
             {navigationData.map((category, index) => (
               <MegaMenuDropdown 
                 key={category.title} 
@@ -82,9 +82,9 @@ export function Navbar() {
         </nav>
 
         {/* CTA Button Desktop */}
-        <div className="hidden lg:flex items-center gap-4 flex-shrink-0">
+        <div className="hidden lg:flex items-center gap-2 xl:gap-4 flex-shrink-0">
           <AuthStatus />
-          <Button asChild className="rounded-full px-7 py-2.5 h-auto text-sm font-bold bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 hover:from-blue-500 hover:via-indigo-500 hover:to-purple-500 text-white shadow-md shadow-blue-500/25 transition-all duration-200 hover:shadow-lg hover:shadow-blue-500/40 hover:-translate-y-0.5 border border-white/20 focus:outline-none focus:ring-2 focus:ring-blue-500/50">
+          <Button asChild className="rounded-full px-5 xl:px-7 py-2.5 h-auto text-sm font-bold bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 hover:from-blue-500 hover:via-indigo-500 hover:to-purple-500 text-white shadow-md shadow-blue-500/25 transition-all duration-200 hover:shadow-lg hover:shadow-blue-500/40 hover:-translate-y-0.5 border border-white/20 focus:outline-none focus:ring-2 focus:ring-blue-500/50 flex-shrink-0 whitespace-nowrap">
             <Link href="/alltools">All Tools</Link>
           </Button>
         </div>

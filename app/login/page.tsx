@@ -7,6 +7,8 @@ import { createClient } from "@/lib/supabase/client";
 import { Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { FcGoogle } from "react-icons/fc";
+import Image from "next/image";
+import Link from "next/link";
 
 export default function LoginPage() {
   const [isLoading, setIsLoading] = useState(false);
@@ -31,50 +33,55 @@ export default function LoginPage() {
 
   return (
     <ToolLayout>
-      <div className="flex justify-center w-full my-12">
-        <div className="w-full max-w-md bg-white rounded-3xl p-8 border border-slate-200 shadow-xl shadow-slate-900/5 text-center">
-          <div className="w-20 h-20 bg-blue-50 rounded-2xl flex items-center justify-center mx-auto mb-6 relative border border-blue-100">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="w-10 h-10 text-blue-600"
-            >
-              <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" />
-              <polyline points="14 2 14 8 20 8" />
-            </svg>
-          </div>
+      <div className="relative flex flex-col items-center w-full pt-6 md:pt-10 lg:pt-12 pb-24 overflow-hidden">
+        
+        {/* Subtle Radial Glow Background */}
+        <div className="absolute inset-0 z-0 flex items-center justify-center pointer-events-none">
+          <div className="w-[600px] h-[600px] rounded-full bg-gradient-to-tr from-blue-500/10 via-purple-500/5 to-transparent blur-3xl opacity-60 mix-blend-multiply" />
+        </div>
+        
+        {/* Abstract dotted pattern (optional/subtle) */}
+        <div className="absolute inset-0 z-0 opacity-[0.015] pointer-events-none" style={{ backgroundImage: 'radial-gradient(#000 1px, transparent 1px)', backgroundSize: '24px 24px' }} />
+
+        <div className="relative z-10 w-full max-w-[440px] bg-white rounded-3xl p-8 sm:p-10 border border-slate-200/60 shadow-[0_8px_40px_rgba(0,0,0,0.04)] text-center transition-all duration-300 hover:shadow-[0_16px_60px_rgba(0,0,0,0.06)]">
           
-          <h1 className="text-3xl font-black text-slate-800 mb-3">
-            Welcome to Fileinator
-          </h1>
-          <p className="text-slate-500 mb-8 max-w-sm mx-auto">
-            Sign in to track your usage history. You can still use all Fileinator tools 
-            anonymously without an account.
-          </p>
+          <div className="flex flex-col items-center mb-8">
+            <Link href="/" className="mb-8 inline-block transition-transform hover:scale-105">
+              <Image src="/logo.svg" alt="Fileinator" width={160} height={36} className="h-9 w-auto" priority />
+            </Link>
+            
+            <span className="text-sm font-semibold text-blue-600 mb-2 uppercase tracking-widest">
+              Welcome back
+            </span>
+            <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight mb-3">
+              Sign in to your Fileinator account
+            </h1>
+            <p className="text-sm text-slate-500 leading-relaxed max-w-[280px]">
+              Track your tool usage and access your personalized history.
+            </p>
+          </div>
 
           <Button 
-            size="lg" 
             variant="outline"
-            className="w-full h-14 rounded-2xl text-base font-bold bg-white hover:bg-slate-50 border-slate-200 text-slate-800 transition-all flex items-center justify-center gap-3"
+            className="w-full h-[52px] rounded-xl text-[15px] font-semibold bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 shadow-sm transition-all duration-200 flex items-center justify-center gap-3 hover:-translate-y-0.5 hover:shadow-md"
             onClick={handleGoogleLogin}
             disabled={isLoading}
           >
             {isLoading ? (
-              <Loader2 className="w-6 h-6 animate-spin text-slate-400" />
+              <Loader2 className="w-5 h-5 animate-spin text-slate-400" />
             ) : (
-              <FcGoogle className="w-6 h-6" />
+              <FcGoogle className="w-5 h-5" />
             )}
             Continue with Google
           </Button>
 
-          <div className="mt-8 pt-6 border-t border-slate-100">
-            <p className="text-xs font-semibold text-slate-400">
-              Your files remain completely secure. Processing still happens locally in your browser when possible.
+          <div className="mt-8 flex items-center gap-4">
+            <div className="h-px bg-slate-100 flex-1" />
+          </div>
+
+          <div className="mt-6">
+            <p className="text-[13px] font-medium text-slate-400 leading-relaxed">
+              Your files stay secure. File processing happens locally in your browser whenever possible.
             </p>
           </div>
         </div>

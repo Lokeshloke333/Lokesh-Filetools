@@ -73,6 +73,7 @@ export function useImageProcessor(toolEndpoint: string) {
       toast.success("Image processed successfully!");
     } catch (error: any) {
       console.error("Processing error:", error);
+      toast.error(error.message || "An error occurred during processing.");
       setUploadError(error.message || "An error occurred during processing.");
     } finally {
       setIsProcessing(false);

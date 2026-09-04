@@ -71,9 +71,12 @@ export function ConvertImageClient({
 }: ConvertImageClientProps) {
   const [stripMetadata, setStripMetadata] = useState(true);
 
-  const { file, uploadError, handleFileSelect, clearFile, clearUploadError } = useImageUpload();
+  const { file, uploadError: uploadLibError, handleFileSelect, clearFile, clearUploadError: clearLibError } = useImageUpload();
   const preview = useImagePreview(file ? { file } : null);
-  const { isProcessing: isConverting, result, processImage: convertImage, clearResult } = useImageProcessor("convert");
+  const { isProcessing: isConverting, result, uploadError: processorError, processImage: convertImage, clearResult, clearUploadError: clearProcError } = useImageProcessor("convert");
+  
+  const uploadError = uploadLibError || processorError;
+  const clearUploadError = () => { clearLibError(); clearProcError(); };
   const { handleDownload } = useDownload();
   
   // Set default format based on props or original file
@@ -90,11 +93,26 @@ export function ConvertImageClient({
   }, [file, initialToFormat, preview]);
 
   const handleConvert = () => {
-    if (!file) return;
+    console.log("[Convert Image] button clicked");
+    console.log("[Convert Image] input file:", file);
+    
+    if (!file) {
+      console.log("[Convert Image] no file, returning");
+      return;
+    }
+    
+    console.log("[Convert Image] target format:", preview.targetFormat);
+    console.log("[Convert Image] quality:", preview.quality);
+    console.log("[Convert Image] starting conversion");
+    
     convertImage(file, {
       targetFormat: preview.targetFormat,
       quality: preview.quality,
       stripMetadata,
+    }).then(() => {
+      console.log("[Convert Image] conversion completed");
+    }).catch((error) => {
+      console.error("[Convert Image] conversion failed:", error);
     });
   };
 

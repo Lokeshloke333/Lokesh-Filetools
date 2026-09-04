@@ -55,13 +55,14 @@ export function useToolUsage(result: ToolResult | null | undefined, overrideTool
         });
 
         if (res.ok) {
+          console.log("[useToolUsage] Usage logged successfully");
           lastLoggedSignature.current = signature;
         } else {
-          console.error("Failed to log usage via API, but tool execution will continue.");
+          console.error("[useToolUsage] Failed to log usage via API, status:", res.status);
         }
       } catch (error) {
         // Silently swallow completely to guarantee file processing never breaks
-        console.error("Network or API error logging tool usage:", error);
+        console.error("[useToolUsage] Network or API error logging tool usage:", error);
       }
     };
 
