@@ -11,6 +11,7 @@ import { GlobalSearch } from "./search/GlobalSearch";
 import { MobileSearch } from "./search/MobileSearch";
 import { navigationData } from "@/lib/navigation";
 import { Container } from "@/components/ui/Container";
+import { AuthStatus } from "./navbar/AuthStatus";
 
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -81,7 +82,8 @@ export function Navbar() {
         </nav>
 
         {/* CTA Button Desktop */}
-        <div className="hidden lg:flex items-center flex-shrink-0">
+        <div className="hidden lg:flex items-center gap-4 flex-shrink-0">
+          <AuthStatus />
           <Button asChild className="rounded-full px-7 py-2.5 h-auto text-sm font-bold bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 hover:from-blue-500 hover:via-indigo-500 hover:to-purple-500 text-white shadow-md shadow-blue-500/25 transition-all duration-200 hover:shadow-lg hover:shadow-blue-500/40 hover:-translate-y-0.5 border border-white/20 focus:outline-none focus:ring-2 focus:ring-blue-500/50">
             <Link href="/alltools">All Tools</Link>
           </Button>

@@ -4,6 +4,8 @@ import { Button } from "@/components/ui/button";
 import { formatFileSize } from "@/lib/utils/image";
 import { PdfCompressResult } from "@/lib/pdf/types";
 
+import { useToolUsage } from "@/hooks/useToolUsage";
+
 interface PdfCompressResultCardProps {
   result: PdfCompressResult;
   onDownload: () => void;
@@ -11,6 +13,7 @@ interface PdfCompressResultCardProps {
 }
 
 export function PdfCompressResultCard({ result, onDownload, onReset }: PdfCompressResultCardProps) {
+  useToolUsage(result);
   const savedBytes = Math.max(0, result.originalSize - result.processedSize);
   const savedPercent = result.originalSize > 0 
     ? Math.round((savedBytes / result.originalSize) * 100) 

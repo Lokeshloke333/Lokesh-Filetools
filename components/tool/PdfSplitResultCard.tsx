@@ -4,6 +4,8 @@ import { Button } from "@/components/ui/button";
 import { formatFileSize } from "@/lib/utils/image";
 import { PdfSplitResult } from "@/lib/pdf/types";
 
+import { useToolUsage } from "@/hooks/useToolUsage";
+
 interface PdfSplitResultCardProps {
   result: PdfSplitResult;
   onDownload: () => void;
@@ -11,6 +13,7 @@ interface PdfSplitResultCardProps {
 }
 
 export function PdfSplitResultCard({ result, onDownload, onReset }: PdfSplitResultCardProps) {
+  useToolUsage(result);
   return (
     <div className="bg-white rounded-3xl p-8 border border-green-100 shadow-xl shadow-green-900/5 text-center flex flex-col items-center">
       <div className="w-20 h-20 bg-green-50 rounded-full flex items-center justify-center mb-6 relative">

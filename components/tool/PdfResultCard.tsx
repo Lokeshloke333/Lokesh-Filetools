@@ -16,6 +16,8 @@ interface PdfResultCardProps {
   icon?: React.ReactNode;
 }
 
+import { useToolUsage } from "@/hooks/useToolUsage";
+
 export function PdfResultCard({
   result,
   onDownload,
@@ -27,6 +29,7 @@ export function PdfResultCard({
   downloadButtonText = "Download PDF",
   icon,
 }: PdfResultCardProps) {
+  useToolUsage(result);
   const pageText = result.totalPageCount === 1 ? "1 Page" : `${result.totalPageCount} Pages`;
 
   return (

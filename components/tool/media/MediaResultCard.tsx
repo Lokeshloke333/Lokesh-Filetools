@@ -14,6 +14,8 @@ interface MediaResultCardProps {
   options?: any;
 }
 
+import { useToolUsage } from "@/hooks/useToolUsage";
+
 export function MediaResultCard({ 
   result, 
   onDownload, 
@@ -23,6 +25,7 @@ export function MediaResultCard({
   mediaType = "audio", 
   options 
 }: MediaResultCardProps) {
+  useToolUsage(result);
   return (
     <div className="w-full max-w-2xl mx-auto bg-emerald-50 border border-emerald-200 rounded-3xl p-5 sm:p-6 md:p-8 text-center shadow-sm animate-in fade-in slide-in-from-bottom-4 duration-500 box-border overflow-hidden">
       <div className="w-16 h-16 sm:w-20 sm:h-20 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-4 sm:mb-6 shadow-inner border border-emerald-200">

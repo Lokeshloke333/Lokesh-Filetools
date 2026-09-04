@@ -145,8 +145,117 @@ function normalizeInput(text: string): string {
   return cleaned;
 }
 
+const FORMAT_GROUPS: Record<string, string[]> = {
+  image: ["jpg", "jpeg", "png", "webp", "gif", "bmp", "tiff", "svg", "avif"],
+  pdf: ["pdf"],
+  video: ["mp4", "mov", "avi", "mkv", "webm"],
+  audio: ["mp3", "wav", "ogg", "m4a", "flac"],
+  document: ["doc", "docx", "word", "pdf", "txt", "excel", "ppt"]
+};
+
+const FORMAT_SYNONYMS: Record<string, string> = {
+  img: "image",
+  photo: "image",
+  picture: "image",
+  pics: "image",
+  pic: "image",
+  jpeg: "jpg",
+  jfif: "jpg",
+  doc: "document",
+  file: "document",
+  vid: "video",
+  vids: "video",
+  aud: "audio"
+};
+
+function parseConversionQuery(query: string) {
+  let q = query.toLowerCase()
+    .replace(/([a-z]+)2([a-z]+)/gi, "$1 to $2")
+    .replace(/\b2\b/g, "to")
+    .replace(/\binto\b/g, "to")
+    .replace(/[^\w\s\-]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+    
+  let words = q.split(" ").map(w => FORMAT_SYNONYMS[w] || ABBREVIATIONS[w] || w);
+  q = words.join(" ");
+
+  let sourceFormat = "";
+  let targetFormat = "";
+  let intent = "";
+
+  let match = q.match(/\b([a-z]+)\s+to\s+([a-z]+)\b/);
+  if (match) {
+    sourceFormat = match[1];
+    targetFormat = match[2];
+    intent = "convert";
+  } else {
+    match = q.match(/\b(?:make|create|generate)\s+([a-z]+)\s+from\s+([a-z]+)\b/);
+    if (match) {
+      sourceFormat = match[2];
+      targetFormat = match[1];
+      intent = "convert";
+    } else {
+      match = q.match(/\b(?:convert|change|turn|make)\s+([a-z]+)\s+([a-z]+)\b/);
+      if (match && match[1] !== "to" && match[2] !== "to") {
+        sourceFormat = match[1];
+        targetFormat = match[2];
+        intent = "convert";
+      }
+    }
+  }
+
+  if (intent === "convert" && sourceFormat && targetFormat) {
+    return { intent, sourceFormat, targetFormat };
+  }
+  
+  return null;
+}
+
+function getToolFormats(tool: ToolDefinition) {
+  let sourceFormats: string[] = [];
+  let targetFormats: string[] = [];
+
+  const idMatch = tool.id.match(/^([a-z0-9]+)-to-([a-z0-9]+)$/);
+  if (idMatch) {
+    sourceFormats.push(idMatch[1]);
+    targetFormats.push(idMatch[2]);
+  } else if (tool.id === "convert-image") {
+    const formats = ["jpg", "png", "webp", "avif", "gif", "image"];
+    sourceFormats = [...formats];
+    targetFormats = [...formats];
+  } else if (tool.id === "convert-video") {
+    const formats = ["mp4", "avi", "mov", "webm", "video"];
+    sourceFormats = [...formats];
+    targetFormats = [...formats];
+  } else if (tool.id === "convert-audio") {
+    const formats = ["mp3", "wav", "flac", "aac", "ogg", "m4a", "audio"];
+    sourceFormats = [...formats];
+    targetFormats = [...formats];
+  }
+  
+  return { sourceFormats, targetFormats };
+}
+
+function matchesFormat(requested: string, toolFormats: string[]): { matches: boolean, exact: boolean } {
+  if (toolFormats.includes(requested)) return { matches: true, exact: true };
+  
+  for (const toolFmt of toolFormats) {
+    if (FORMAT_GROUPS[toolFmt] && FORMAT_GROUPS[toolFmt].includes(requested)) {
+      return { matches: true, exact: false };
+    }
+  }
+
+  if (FORMAT_GROUPS[requested] && toolFormats.some(f => FORMAT_GROUPS[requested].includes(f))) {
+    return { matches: true, exact: false };
+  }
+  
+  return { matches: false, exact: false };
+}
+
 export function matchTool(query: string): MatchResult {
   const originalQuery = query.toLowerCase().trim();
+  const conv = parseConversionQuery(originalQuery);
   const normalizedQuery = normalizeInput(query);
   
   if (!normalizedQuery) {
@@ -248,6 +357,28 @@ export function matchTool(query: string): MatchResult {
     }
 
     score = Math.min(score, 100);
+
+    // 5. Explicit Conversion Direction Scoring
+    if (conv) {
+      const toolFmts = getToolFormats(tool);
+      const sm = matchesFormat(conv.sourceFormat, toolFmts.sourceFormats);
+      const tm = matchesFormat(conv.targetFormat, toolFmts.targetFormats);
+      const rsm = matchesFormat(conv.targetFormat, toolFmts.sourceFormats);
+      const rtm = matchesFormat(conv.sourceFormat, toolFmts.targetFormats);
+
+      let dirScore = 0;
+      if (sm.matches) dirScore += sm.exact ? 35 : 25;
+      if (tm.matches) dirScore += tm.exact ? 35 : 25;
+      if (sm.matches && tm.matches) dirScore += 40;
+
+      score += dirScore;
+
+      const isBidirectional = tool.id.startsWith('convert-');
+      if (rsm.matches && rtm.matches && !isBidirectional) {
+          score -= 100;
+      }
+    }
+
     return { tool, score };
   });
 

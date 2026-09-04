@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { formatFileSize, calculateSavings } from "@/lib/utils/image";
 import { BatchItem } from "@/hooks/useBatchImageCompressor";
 import Image from "next/image";
+import { useToolUsage } from "@/hooks/useToolUsage";
 
 interface BatchResultCardProps {
   item: BatchItem;
@@ -12,6 +13,12 @@ interface BatchResultCardProps {
 }
 
 export function BatchResultCard({ item, onDownload, onRemove }: BatchResultCardProps) {
+  useToolUsage(item.status === "completed" && item.result ? {
+    filename: item.file.name,
+    originalSize: item.result.originalSize,
+    processedSize: item.result.processedSize
+  } : null);
+
   const isAlreadyOptimized = item.result?.message === "Already Optimized ✓" || (item.result && item.result.processedSize >= item.result.originalSize);
   const isCompleted = item.status === "completed";
   const isProcessing = item.status === "processing";

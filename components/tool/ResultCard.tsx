@@ -4,6 +4,8 @@ import { formatFileSize } from "@/lib/utils/image";
 import { Button } from "@/components/ui/button";
 import { Download, RefreshCw, ArrowDown, Maximize } from "lucide-react";
 
+import { useToolUsage } from "@/hooks/useToolUsage";
+
 interface ResultCardProps {
   result: ProcessorResult;
   onDownload: () => void;
@@ -13,6 +15,11 @@ interface ResultCardProps {
 }
 
 export function ResultCard({ result, onDownload, onReset, originalFile, mode = "default" }: ResultCardProps) {
+  useToolUsage({
+    ...result,
+    originalSize: result.originalSize,
+    processedSize: result.processedSize
+  });
   // Try to get original dimensions from the preview image if possible, or pass them in.
   // For now we just display the new dimensions from `result`.
   
