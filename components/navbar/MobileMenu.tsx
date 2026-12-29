@@ -6,7 +6,6 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ChevronDown, ChevronUp, ChevronRight, ArrowRight } from "lucide-react";
 import { navigationData, Category } from "@/lib/navigation";
 import { Button } from "@/components/ui/button";
-import { AuthStatus } from "./AuthStatus";
 
 interface MobileMenuProps {
   isOpen: boolean;
@@ -32,12 +31,6 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
         >
           <div className="flex flex-col px-6 py-6 max-h-[80vh] overflow-y-auto">
             
-            {/* Auth Status Mobile */}
-            <div className="flex justify-between items-center border-b border-slate-100 pb-4 mb-2">
-              <span className="text-lg font-bold text-slate-800">Account</span>
-              <AuthStatus />
-            </div>
-
             {/* Category Accordions */}
             <div className="flex flex-col gap-2 border-b border-slate-100 pb-4">
               {navigationData.map((category) => (
